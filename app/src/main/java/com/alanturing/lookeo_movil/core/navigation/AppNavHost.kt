@@ -20,6 +20,7 @@ import com.alanturing.lookeo_movil.features.wardrobe.ui.WardrobeScreen
 import com.alanturing.lookeo_movil.features.favorites.ui.FavoritesScreen
 import com.alanturing.lookeo_movil.features.items.ui.NewItemScreen
 import com.alanturing.lookeo_movil.features.items.ui.ItemDetailScreen
+import com.alanturing.lookeo_movil.features.settings.ui.SettingsScreen
 
 @Composable
 fun AppNavHost(modifier: Modifier = Modifier) {
@@ -71,8 +72,11 @@ fun AppNavHost(modifier: Modifier = Modifier) {
 
             composable<Routes.Profile> {
                 ProfileScreen(
+                    onNavigateBack = { navController.popBackStack() },
                     onNavigateToHome = { navController.navigate(Routes.Home) },
-                    onNavigateToLogin = { navController.navigate(Routes.Login) }
+                    onNavigateToLogin = { navController.navigate(Routes.Login) },
+                    onNavigateToOutfits = { navController.navigate(Routes.Outfits) },
+                    onNavigateToSettings = {navController.navigate(Routes.Settings)}
                 )
             }
 
@@ -116,6 +120,12 @@ fun AppNavHost(modifier: Modifier = Modifier) {
                     onNavigateToProfile = { navController.navigate(Routes.Profile) },
                     onNavigateToWardrobe = { navController.navigate(Routes.Wardrobe) },
                     onNavigateToOutfits = { navController.navigate(Routes.Outfits) }
+                )
+            }
+
+            composable<Routes.Settings>{
+                SettingsScreen(
+                    onNavigateBack = { navController.popBackStack() },
                 )
             }
         }

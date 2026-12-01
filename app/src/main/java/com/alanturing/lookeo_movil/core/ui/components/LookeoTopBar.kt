@@ -26,7 +26,8 @@ import com.alanturing.lookeo_movil.core.ui.theme.LookeoWhite
 
 @Composable
 fun LookeoTopBar(
-    onBackClick: (() -> Unit)? = null
+    onBackClick: (() -> Unit)? = null,
+    title: String? = null
 ){
     Box(
         modifier = Modifier
@@ -48,10 +49,8 @@ fun LookeoTopBar(
             }
         }
         Text(
-            text = stringResource(id = R.string.app_logo),
+            text = title ?: stringResource(id = R.string.app_logo),
             style = MaterialTheme.typography.displayMedium,
-            //fontFamily = PlayfairDisplayRegular,
-            //fontSize = 50.sp,
             color = LookeoGold,
         )
     }
