@@ -2,15 +2,25 @@ package com.alanturing.lookeo_movil.features.items.ui
 
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.*
+import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.shape.RoundedCornerShape
+import androidx.compose.foundation.verticalScroll
+import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.filled.Upload
+import androidx.compose.material.icons.outlined.PhotoCamera
 import androidx.compose.material3.*
 import androidx.compose.runtime.*
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.layout.ContentScale
 import androidx.compose.ui.text.TextStyle
+import androidx.compose.ui.text.font.FontWeight
+import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import androidx.hilt.lifecycle.viewmodel.compose.hiltViewModel
+import coil.compose.AsyncImage
 import com.alanturing.lookeo_movil.core.ui.components.LookeoTopBar
 import com.alanturing.lookeo_movil.core.ui.theme.LookeoBlack
 import com.alanturing.lookeo_movil.core.ui.theme.LookeoDarkSurface
@@ -43,10 +53,31 @@ fun NewItemScreen(
                 .background(LookeoBlack)
                 .padding(innerPadding)
                 .padding(16.dp)
+                .verticalScroll(rememberScrollState())
         ) {
             Text("Haz espacio para tu estilo", color = LookeoGold, style = MaterialTheme.typography.labelMedium, modifier = Modifier.padding(bottom = 12.dp))
             Text("Crear prenda", color = LookeoWhite, style = MaterialTheme.typography.displaySmall, modifier = Modifier.padding(bottom = 12.dp))
             Text("Fotografía, etiqueta y añade a tu ropero.", color = LookeoGray, style = MaterialTheme.typography.labelMedium, modifier = Modifier.padding(bottom = 12.dp))
+
+            Spacer(modifier = Modifier.height(16.dp))
+
+            AsyncImage(
+                model = uiState.imageUrl,
+                contentDescription = "Suba Una Imagen",
+                contentScale = ContentScale.Crop,
+                modifier = Modifier
+                    .fillMaxWidth()
+                    .height(130.dp)
+                    .clip(RoundedCornerShape(8.dp))
+            )
+
+            Spacer(modifier = Modifier.height(16.dp))
+
+            BotonesFoto()
+
+            Spacer(modifier = Modifier.height(16.dp))
+
+            Text("Fondo liso · Prenda completa · Buena luz", color = LookeoGray, style = MaterialTheme.typography.labelMedium,  modifier = Modifier.fillMaxWidth(), textAlign = TextAlign.Center)
 
             Spacer(modifier = Modifier.height(16.dp))
 
@@ -146,6 +177,62 @@ fun NewItemScreen(
                     Text("Guardar prenda", color = LookeoBlack)
                 }
             }
+        }
+    }
+}
+
+@Composable
+fun BotonesFoto() {
+    Row(
+        modifier = Modifier.fillMaxWidth(),
+        horizontalArrangement = Arrangement.spacedBy(12.dp)
+    ) {
+        Button(
+            onClick = {},
+            modifier = Modifier
+                .weight(1f)
+                .height(50.dp),
+            colors = ButtonDefaults.buttonColors(
+                containerColor = LookeoDarkSurface,
+                contentColor = LookeoWhite
+            ),
+            shape = RoundedCornerShape(12.dp),
+        ) {
+            Icon(
+                imageVector = Icons.Default.Upload,
+                contentDescription = null,
+                modifier = Modifier.size(20.dp)
+            )
+            Spacer(modifier = Modifier.width(8.dp))
+            Text(
+                text = "Subir foto",
+                fontWeight = FontWeight.SemiBold,
+                style = MaterialTheme.typography.bodyMedium
+            )
+        }
+
+        Button(
+            onClick = {},
+            modifier = Modifier
+                .weight(1f)
+                .height(50.dp),
+            colors = ButtonDefaults.buttonColors(
+                containerColor = LookeoDarkSurface,
+                contentColor = LookeoWhite
+            ),
+            shape = RoundedCornerShape(12.dp),
+        ) {
+            Icon(
+                imageVector = Icons.Outlined.PhotoCamera,
+                contentDescription = null,
+                modifier = Modifier.size(20.dp)
+            )
+            Spacer(modifier = Modifier.width(8.dp))
+            Text(
+                text = "Tomar foto",
+                fontWeight = FontWeight.SemiBold,
+                style = MaterialTheme.typography.bodyMedium
+            )
         }
     }
 }

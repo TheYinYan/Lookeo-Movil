@@ -79,7 +79,7 @@ data class NewItemUiState(
     val temporada: String = "Selecciona",
     val ocasion: String = "Selecciona",
     val notas: String = "",
-    // Falta imageUrl para cuando este la camara
+    val imageUrl: String? = "https://images.unsplash.com/photo-1782227286076-4f5153a8cdac?q=80&w=870&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=NHwxMjA3fDA%3D",
     val isLoading: Boolean = false,
     val errorMessage: String? = null,
     val isSuccess: Boolean = false,
