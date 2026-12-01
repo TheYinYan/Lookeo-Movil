@@ -58,7 +58,7 @@ fun UserResponse.toModel(): User {
         name = this.name,
         email = this.email,
         createdAt = Date.from(Instant.parse(this.createdAt)),
-        imageUrl = null
+        imageUrl = this.imageUrl
     )
 }
 

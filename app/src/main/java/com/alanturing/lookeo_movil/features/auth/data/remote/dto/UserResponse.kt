@@ -4,5 +4,6 @@ data class UserResponse(
     val id: Int,
     val name: String,
     val email: String,
+    val imageUrl: String?,
     val createdAt: String
 )

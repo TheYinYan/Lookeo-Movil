@@ -33,5 +33,6 @@ data class UserResponse(
     val id: Int,
     val email: String,
     val name: String,
+    val imageUrl: String?,
     val createdAt: String,
 )
