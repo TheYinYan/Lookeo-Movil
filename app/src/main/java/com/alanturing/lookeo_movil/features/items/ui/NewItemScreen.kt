@@ -53,7 +53,8 @@ fun NewItemScreen(
                 .background(LookeoBlack)
                 .padding(innerPadding)
                 .padding(16.dp)
-                .verticalScroll(rememberScrollState())
+                .imePadding()
+                .verticalScroll(rememberScrollState()),
         ) {
             Text("Haz espacio para tu estilo", color = LookeoGold, style = MaterialTheme.typography.labelMedium, modifier = Modifier.padding(bottom = 12.dp))
             Text("Crear prenda", color = LookeoWhite, style = MaterialTheme.typography.displaySmall, modifier = Modifier.padding(bottom = 12.dp))

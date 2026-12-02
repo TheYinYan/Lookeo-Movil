@@ -72,10 +72,10 @@ fun AppNavHost(modifier: Modifier = Modifier) {
 
             composable<Routes.Profile> {
                 ProfileScreen(
-                    onNavigateBack = { navController.popBackStack() },
                     onNavigateToHome = { navController.navigate(Routes.Home) },
+                    onNavigateToWardrobe = { navController.navigate(Routes.Wardrobe) },
+                    onNavigateToFavorites = { navController.navigate(Routes.Favorites) },
                     onNavigateToLogin = { navController.navigate(Routes.Login) },
-                    onNavigateToOutfits = { navController.navigate(Routes.Outfits) },
                     onNavigateToSettings = {navController.navigate(Routes.Settings)}
                 )
             }

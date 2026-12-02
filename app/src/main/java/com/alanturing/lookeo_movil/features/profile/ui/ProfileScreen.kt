@@ -26,16 +26,17 @@ import androidx.compose.ui.unit.dp
 import androidx.hilt.lifecycle.viewmodel.compose.hiltViewModel
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import coil.compose.AsyncImage
+import com.alanturing.lookeo_movil.core.ui.components.LookeoBottomBar
 import com.alanturing.lookeo_movil.core.ui.components.LookeoTopBar
 import com.alanturing.lookeo_movil.core.ui.theme.*
 import com.alanturing.lookeo_movil.features.auth.data.model.User
 
 @Composable
 fun ProfileScreen(
-    onNavigateBack: () -> Unit,
     onNavigateToHome: () -> Unit,
+    onNavigateToWardrobe: () -> Unit,
+    onNavigateToFavorites: () -> Unit,
     onNavigateToLogin: () -> Unit,
-    onNavigateToOutfits: () -> Unit,
     onNavigateToSettings: () -> Unit,
 ) {
     val viewModel: ProfileViewModel = hiltViewModel()
@@ -44,7 +45,16 @@ fun ProfileScreen(
     var confirmLogout by remember { mutableStateOf(false) }
 
     Scaffold(
-        topBar = { LookeoTopBar(onBackClick = onNavigateBack, "Perfil") }
+        topBar = { LookeoTopBar(title = "Perfil") },
+        bottomBar = {
+            LookeoBottomBar(
+                selectedTab = "profile",
+                onNavigateToHome = onNavigateToHome,
+                onNavigateToWardrobe = onNavigateToWardrobe,
+                onNavigateToFavorites = onNavigateToFavorites,
+                onNavigateToProfile = {}
+            )
+        }
     ) { innerPadding ->
         Column(
             modifier = Modifier
@@ -96,21 +106,6 @@ fun ProfileScreen(
                         shape = RoundedCornerShape(12.dp)
                     )
             ) {
-
-                ProfileButton(
-                    icon = Icons.Outlined.Home,
-                    text = "Inicio",
-                    onClick = onNavigateToHome
-                )
-                HorizontalDivider(color = LookeoGray.copy(alpha = 0.1f))
-
-                ProfileButton(
-                    icon = Icons.Outlined.Checkroom,
-                    text = "Mis Outfit",
-                    onClick = onNavigateToOutfits
-                )
-                HorizontalDivider(color = LookeoGray.copy(alpha = 0.1f))
-
                 ProfileButton(
                     icon = Icons.Outlined.Settings,
                     text = "Ajustes",
