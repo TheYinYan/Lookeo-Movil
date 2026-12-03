@@ -69,6 +69,7 @@ class ItemRepositoryImpl @Inject constructor(
 				val toSave = updated.copy(
 					userId = if (updated.userId <= 0) item.userId else updated.userId,
 					syncStatus = SyncStatus.SYNCED,
+					createdAt = item.createdAt,
 				)
 				localDataSource.saveItem(toSave)
 				Result.success(toSave)
@@ -188,6 +189,7 @@ class ItemRepositoryImpl @Inject constructor(
 							updated.copy(
 								userId = if (updated.userId <= 0) item.userId else updated.userId,
 								syncStatus = SyncStatus.SYNCED,
+								createdAt = item.createdAt,
 							)
 						)
 					}
