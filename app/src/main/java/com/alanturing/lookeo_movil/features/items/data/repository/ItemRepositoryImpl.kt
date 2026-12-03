@@ -54,11 +54,13 @@ class ItemRepositoryImpl @Inject constructor(
 
 		val body = buildBody(
 			tipo = item.tipo,
+			category = item.category,
 			color = item.color,
 			temporada = item.temporada,
 			ocasion = item.ocasion,
 			notas = item.notas,
 			imageUrl = item.imageUrl,
+			favorite = item.favorite,
 		)
 		val result = remoteDataSource.updateItem(item.id, body)
 
@@ -81,11 +83,13 @@ class ItemRepositoryImpl @Inject constructor(
 
     override suspend fun createItem(
         tipo: String,
+        category: String,
         color: String,
         temporada: String,
         ocasion: String,
         notas: String,
         imageUrl: String?,
+        favorite: Boolean,
     ): Result<Item> {
         val token = userRepository.getToken()
         if (token.isNullOrBlank()) {
@@ -95,7 +99,7 @@ class ItemRepositoryImpl @Inject constructor(
 		val user = userRepository.observeUser().filterNotNull().firstOrNull()
 			?: return Result.failure(Exception("No hay usuario en sesión"))
 
-		val body = buildBody(tipo, color, temporada, ocasion, notas, imageUrl)
+		val body = buildBody(tipo, category, color, temporada, ocasion, notas, imageUrl, favorite)
 		val result = remoteDataSource.createItem(body)
 
 		return result.fold(
@@ -112,11 +116,13 @@ class ItemRepositoryImpl @Inject constructor(
 					id = nextLocalId(),
 					userId = user.id,
 					tipo = tipo,
+					category = category,
 					color = color,
 					temporada = temporada,
 					ocasion = ocasion,
 					notas = notas,
 					imageUrl = imageUrl ?: DEFAULT_ITEM_IMAGE_URL,
+					favorite = favorite,
 					syncStatus = SyncStatus.PENDING_CREATE,
 				)
 				localDataSource.saveItem(local)
@@ -147,11 +153,13 @@ class ItemRepositoryImpl @Inject constructor(
 				SyncStatus.PENDING_CREATE -> {
 					val body = buildBody(
 						tipo = item.tipo,
+						category = item.category,
 						color = item.color,
 						temporada = item.temporada,
 						ocasion = item.ocasion,
 						notas = item.notas,
 						imageUrl = item.imageUrl,
+						favorite = item.favorite,
 					)
 					remoteDataSource.createItem(body).onSuccess { created ->
 						localDataSource.deleteItemById(item.id)
@@ -167,11 +175,13 @@ class ItemRepositoryImpl @Inject constructor(
 				SyncStatus.PENDING_UPDATE -> {
 					val body = buildBody(
 						tipo = item.tipo,
+						category = item.category,
 						color = item.color,
 						temporada = item.temporada,
 						ocasion = item.ocasion,
 						notas = item.notas,
 						imageUrl = item.imageUrl,
+						favorite = item.favorite,
 					)
 					remoteDataSource.updateItem(item.id, body).onSuccess { updated ->
 						localDataSource.saveItem(
@@ -190,11 +200,13 @@ class ItemRepositoryImpl @Inject constructor(
 
 	private fun buildBody(
 		tipo: String,
+		category: String,
 		color: String,
 		temporada: String,
 		ocasion: String,
 		notas: String,
 		imageUrl: String?,
+		favorite: Boolean,
 	): CreateItemBody {
 		val resolvedImgUrl = if (imageUrl.isNullOrBlank()) {
 			listOf(DEFAULT_ITEM_IMAGE_URL)
@@ -203,11 +215,13 @@ class ItemRepositoryImpl @Inject constructor(
 		}
 		return CreateItemBody(
 			type = tipo,
+			category = category,
 			color = listOf(color),
 			season = listOf(temporada),
 			style = listOf(ocasion),
 			imgUrl = resolvedImgUrl,
 			notes = notas.ifBlank { null },
+			favorite = favorite,
 		)
 	}
 

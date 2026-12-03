@@ -19,8 +19,19 @@ class NewItemViewModel @Inject constructor(
     private val _uiState = MutableStateFlow(NewItemUiState())
     val uiState: StateFlow<NewItemUiState> = _uiState.asStateFlow()
 
+    val tiposPorCategoria = mapOf(
+        "Parte superior" to listOf("Camisa", "Camiseta", "Chaqueta", "Sudadera"),
+        "Parte inferior" to listOf("Pantalón", "Jeans", "Falda"),
+        "Calzado" to listOf("Zapatos", "Zapatillas", "Botas"),
+        "Complementos" to listOf("Abrigo", "Bolso", "Cinturón", "Gorra")
+    )
+
     fun onTipoChanged(newTipo: String) {
         _uiState.update { it.copy(tipo = newTipo, errorMessage = null) }
+    }
+
+    fun onCategoryChanged(newCategory: String) {
+        _uiState.update { it.copy(category = newCategory,tipo = "",errorMessage = null) }
     }
 
     fun onColorChanged(newColor: String){
@@ -39,18 +50,24 @@ class NewItemViewModel @Inject constructor(
         _uiState.update { it.copy(notas = newNotas, errorMessage = null) }
     }
 
+    fun onFavoriteChanged(newFavorite: Boolean) {
+        _uiState.update { it.copy(favorite = newFavorite, errorMessage = null) }
+    }
+
     fun saveItem() {
         val current = _uiState.value
         if (current.isLoading) return
         viewModelScope.launch {
             _uiState.update { it.copy(isLoading = true, errorMessage = null) }
-            val  result = itemRepository.createItem(
+            val result = itemRepository.createItem(
                 tipo = current.tipo,
+                category = current.category,
                 color = current.color,
                 temporada = current.temporada,
                 ocasion = current.ocasion,
-                // Falta imageUrl para cuando este la camara
                 notas = current.notas.trim(),
+                imageUrl = current.imageUrl,
+                favorite = current.favorite,
             )
 
             result.fold(
@@ -75,11 +92,13 @@ class NewItemViewModel @Inject constructor(
 
 data class NewItemUiState(
     val tipo: String = "Selecciona",
+    val category: String = "",
     val color: String = "Selecciona",
     val temporada: String = "Selecciona",
     val ocasion: String = "Selecciona",
     val notas: String = "",
     val imageUrl: String? = "https://images.unsplash.com/photo-1782227286076-4f5153a8cdac?q=80&w=870&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=NHwxMjA3fDA%3D",
+    val favorite: Boolean = false,
     val isLoading: Boolean = false,
     val errorMessage: String? = null,
     val isSuccess: Boolean = false,

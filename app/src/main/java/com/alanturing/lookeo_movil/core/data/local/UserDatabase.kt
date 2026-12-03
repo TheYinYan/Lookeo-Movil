@@ -6,7 +6,7 @@ import androidx.room3.RoomDatabase
 
 @Database(
     entities = [UserEntity::class, ItemEntity::class],
-    version = 3,
+    version = 4,
 )
 @ColumnTypeConverters(DateConverter::class)
 abstract class UserDatabase : RoomDatabase() {

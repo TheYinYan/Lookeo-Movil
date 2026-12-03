@@ -20,11 +20,13 @@ data class ItemDetailUiState(
 	val itemId: Int = 0,
 	val userId: Int = 0,
 	val tipo: String = "",
+	val category: String = "",
 	val color: String = "",
 	val temporada: String = "",
 	val ocasion: String = "",
 	val notas: String = "",
 	val imageUrl: String? = null,
+	val favorite: Boolean = false,
 	val createdAt: Long = 0L,
 	val isLoading: Boolean = false,
 	val isLoaded: Boolean = false,
@@ -44,6 +46,13 @@ class ItemDetailViewModel @Inject constructor(
 	private val _uiState = MutableStateFlow(ItemDetailUiState(itemId = itemId))
 	val uiState: StateFlow<ItemDetailUiState> = _uiState.asStateFlow()
 
+	val tiposPorCategoria = mapOf(
+		"Parte superior" to listOf("Camisa", "Camiseta", "Chaqueta", "Sudadera"),
+		"Parte inferior" to listOf("Pantalón", "Jeans", "Falda"),
+		"Calzado" to listOf("Zapatos", "Zapatillas", "Botas"),
+		"Complementos" to listOf("Abrigo", "Bolso", "Cinturón", "Gorra")
+	)
+
 	init {
 	if (itemId > 0) {
 		viewModelScope.launch {
@@ -53,11 +62,13 @@ class ItemDetailViewModel @Inject constructor(
 					it.copy(
 						userId = item.userId,
 						tipo = item.tipo,
+						category = item.category,
 						color = item.color,
 						temporada = item.temporada,
 						ocasion = item.ocasion,
 						notas = item.notas,
 						imageUrl = item.imageUrl,
+						favorite = item.favorite,
 						createdAt = item.createdAt,
 						isLoaded = true,
 					)
@@ -76,6 +87,10 @@ class ItemDetailViewModel @Inject constructor(
 		_uiState.update { it.copy(tipo = value, errorMessage = null) }
 	}
 
+	fun onCategoryChanged(value: String) {
+		_uiState.update { it.copy(category = value,tipo = "",errorMessage = null) }
+	}
+
 	fun onColorChanged(value: String) {
 		_uiState.update { it.copy(color = value, errorMessage = null) }
 	}
@@ -92,6 +107,10 @@ class ItemDetailViewModel @Inject constructor(
 		_uiState.update { it.copy(notas = value, errorMessage = null) }
 	}
 
+	fun onFavoriteChanged(value: Boolean) {
+		_uiState.update { it.copy(favorite = value, errorMessage = null) }
+	}
+
 	fun saveItem() {
 		val current = _uiState.value
 		
@@ -104,11 +123,13 @@ class ItemDetailViewModel @Inject constructor(
 				id = current.itemId,
 				userId = current.userId,
 				tipo = current.tipo,
+				category = current.category,
 				color = current.color,
 				temporada = current.temporada,
 				ocasion = current.ocasion,
 				notas = current.notas.trim(),
 				imageUrl = current.imageUrl,
+				favorite = current.favorite,
 				createdAt = current.createdAt,
 			)
 

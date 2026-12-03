@@ -10,11 +10,13 @@ interface ItemRepository {
 
     suspend fun createItem(
         tipo: String,
+        category: String = "",
         color: String,
         temporada: String,
         ocasion: String,
         notas: String,
         imageUrl: String? = null,
+        favorite: Boolean = false,
     ): Result<Item>
 
     suspend fun updateItem(item: Item): Result<Item>

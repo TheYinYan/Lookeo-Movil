@@ -109,22 +109,24 @@ fun ItemDetailScreen(
 
 			Spacer(modifier = Modifier.height(16.dp))
 
+			val tiposDisponibles = viewModel.tiposPorCategoria[uiState.category] ?: emptyList()
+
 			Row(
 				modifier = Modifier.fillMaxWidth(),
 				horizontalArrangement = Arrangement.spacedBy(12.dp),
 			) {
 				DropdownField(
-					label = "Tipo",
-					selectedOption = uiState.tipo.ifBlank { "Selecciona" },
-					options = listOf("Camisa", "Pantalón", "Zapatos", "Abrigo"),
-					onOptionSelected = { viewModel.onTipoChanged(it) },
+					label = "Categoria",
+					selectedOption = uiState.category.ifBlank { "Selecciona" },
+					options = listOf("Parte superior", "Parte inferior", "Calzado", "Complementos"),
+					onOptionSelected = { viewModel.onCategoryChanged(it) },
 					modifier = Modifier.weight(1f),
 				)
 				DropdownField(
-					label = "Color",
-					selectedOption = uiState.color.ifBlank { "Selecciona" },
-					options = listOf("Blanco", "Negro", "Azul", "Rojo"),
-					onOptionSelected = { viewModel.onColorChanged(it) },
+					label = "Tipo",
+					selectedOption = uiState.tipo.ifBlank { "Selecciona" },
+					options = tiposDisponibles,
+					onOptionSelected = { viewModel.onTipoChanged(it) },
 					modifier = Modifier.weight(1f),
 				)
 			}
@@ -136,12 +138,27 @@ fun ItemDetailScreen(
 				horizontalArrangement = Arrangement.spacedBy(12.dp),
 			) {
 				DropdownField(
+					label = "Color",
+					selectedOption = uiState.color.ifBlank { "Selecciona" },
+					options = listOf("Blanco", "Negro", "Azul", "Rojo"),
+					onOptionSelected = { viewModel.onColorChanged(it) },
+					modifier = Modifier.weight(1f),
+				)
+				DropdownField(
 				label = "Temporada",
 				selectedOption = uiState.temporada.ifBlank { "Selecciona" },
 				options = listOf("Primavera", "Verano", "Otoño", "Invierno"),
 				onOptionSelected = { viewModel.onTemporadaChanged(it) },
 				modifier = Modifier.weight(1f),
 				)
+			}
+
+			Spacer(modifier = Modifier.height(16.dp))
+
+			Row(
+				modifier = Modifier.fillMaxWidth(),
+				horizontalArrangement = Arrangement.spacedBy(12.dp),
+			) {
 				DropdownField(
 					label = "Ocasión",
 					selectedOption = uiState.ocasion.ifBlank { "Selecciona" },
