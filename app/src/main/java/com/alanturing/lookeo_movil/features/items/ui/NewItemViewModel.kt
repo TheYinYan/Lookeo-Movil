@@ -50,10 +50,6 @@ class NewItemViewModel @Inject constructor(
         _uiState.update { it.copy(notas = newNotas, errorMessage = null) }
     }
 
-    fun onFavoriteChanged(newFavorite: Boolean) {
-        _uiState.update { it.copy(favorite = newFavorite, errorMessage = null) }
-    }
-
     fun saveItem() {
         val current = _uiState.value
         if (current.isLoading) return

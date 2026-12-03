@@ -64,6 +64,13 @@ class WardrobeViewModel @Inject constructor(
 			itemRepository.refresh()
 		}
 	}
+
+	fun onFavoriteChanged(item: Item) {
+		viewModelScope.launch {
+			val updatedItem = item.copy(favorite = !item.favorite)
+			itemRepository.updateItem(updatedItem)
+		}
+	}
 }
 
 data class WardrobeFilters(

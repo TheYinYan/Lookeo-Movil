@@ -107,10 +107,6 @@ class ItemDetailViewModel @Inject constructor(
 		_uiState.update { it.copy(notas = value, errorMessage = null) }
 	}
 
-	fun onFavoriteChanged(value: Boolean) {
-		_uiState.update { it.copy(favorite = value, errorMessage = null) }
-	}
-
 	fun saveItem() {
 		val current = _uiState.value
 		
