@@ -275,7 +275,7 @@ fun DropdownField(
                 onValueChange = {},
                 readOnly = true,
                 trailingIcon = { ExposedDropdownMenuDefaults.TrailingIcon(expanded = expanded) },
-                modifier = Modifier.fillMaxWidth(),
+                modifier = Modifier.menuAnchor().fillMaxWidth(),
                 colors = TextFieldDefaults.colors(
                     focusedContainerColor = LookeoDarkSurface,
                     unfocusedContainerColor = LookeoDarkSurface,
