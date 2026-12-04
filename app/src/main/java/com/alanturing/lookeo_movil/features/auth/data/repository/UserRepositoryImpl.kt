@@ -6,6 +6,7 @@ import com.alanturing.lookeo_movil.features.auth.data.model.User
 import com.alanturing.lookeo_movil.features.auth.data.remote.UserRemoteDataSource
 import com.alanturing.lookeo_movil.features.auth.data.remote.model.UserSession
 import kotlinx.coroutines.flow.Flow
+import kotlinx.coroutines.flow.first
 import javax.inject.Inject
 
 class UserRepositoryImpl @Inject constructor(
@@ -15,11 +16,18 @@ class UserRepositoryImpl @Inject constructor(
 ) : UserRepository {
 
     override fun observeUser(id: Int): Flow<User?> = _localDataSource.observeUser(id)
-    override fun observeUser(): Flow<User?> =
-        _localDataSource.observeUser()
+    override fun observeUser(): Flow<User?> = _localDataSource.observeUser()
 
-    override suspend fun getToken(): String? =
-        _tokenLocalDataSource.getToken()
+    override suspend fun refreshUser(): Result<Unit> {
+        val currentUser = _localDataSource.observeUser().first()
+            ?: return Result.failure(Exception("No hay usuario guardado en local"))
+
+        return _remoteDataSource.getUserById(currentUser.id).map { updatedUser ->
+            _localDataSource.saveUser(updatedUser)
+        }
+    }
+
+    override suspend fun getToken(): String? = _tokenLocalDataSource.getToken()
 
     override suspend fun login(email: String, password: String): Result<UserSession>  {
         val result = _remoteDataSource.login(email, password)

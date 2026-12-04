@@ -9,6 +9,8 @@ interface UserRepository {
     fun observeUser(id: Int): Flow<User?>
     fun observeUser(): Flow<User?>
 
+    suspend fun refreshUser(): Result<Unit>
+
     suspend fun getToken(): String?
 
     suspend fun login(email: String, password: String): Result<UserSession>
