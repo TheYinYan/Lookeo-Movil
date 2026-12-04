@@ -24,6 +24,12 @@ data class LoginResponse(
     val token: String,
 )
 
+data class UpdateUserBody(
+    val name: String,
+    val email: String,
+    val imageUrl: String?,
+)
+
 data class UserSession(
     val user: User,
     val token: String

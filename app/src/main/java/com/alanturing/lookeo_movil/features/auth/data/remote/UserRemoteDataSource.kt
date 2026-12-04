@@ -8,4 +8,5 @@ interface UserRemoteDataSource {
     suspend fun login(email: String, password: String): Result<UserSession>
     suspend fun register(email: String, name: String, password: String): Result<UserSession>
     suspend fun getUserById(id: Int): Result<User>
+    suspend fun updateUser(id: Int, name: String, email: String, imageUrl: String?): Result<User>
 }

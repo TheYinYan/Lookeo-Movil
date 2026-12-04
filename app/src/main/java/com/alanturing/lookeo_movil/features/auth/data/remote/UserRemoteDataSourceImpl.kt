@@ -6,6 +6,7 @@ import com.alanturing.lookeo_movil.features.auth.data.remote.model.LoginBody
 import com.alanturing.lookeo_movil.features.auth.data.remote.model.RegisterBody
 import com.alanturing.lookeo_movil.features.auth.data.remote.model.UserSession
 import com.alanturing.lookeo_movil.features.auth.data.remote.dto.UserResponse
+import com.alanturing.lookeo_movil.features.auth.data.remote.model.UpdateUserBody
 import retrofit2.HttpException
 import java.util.Date
 import java.time.Instant
@@ -64,6 +65,22 @@ class UserRemoteDataSourceImpl
             Result.failure(error)
         }
     }
+
+    override suspend fun updateUser(id: Int, name: String, email: String, imageUrl: String?): Result<User> {
+        return try {
+            val body = UpdateUserBody(name, email, imageUrl)
+            val response = api.updateUser(id, body)
+            val userResponse = response.body()
+            if (response.isSuccessful && userResponse != null) {
+                Result.success(userResponse.toModel())
+            } else {
+                val errorDetail = response.errorBody()?.string() ?: "Sin detalle"
+                Result.failure(Exception("Error ${response.code()}: $errorDetail"))
+            }
+        } catch (error: Exception) {
+            Result.failure(error)
+        }
+    }
 }
 
 fun UserResponse.toModel(): User {
@@ -75,4 +92,3 @@ fun UserResponse.toModel(): User {
         imageUrl = this.imageUrl
     )
 }
-

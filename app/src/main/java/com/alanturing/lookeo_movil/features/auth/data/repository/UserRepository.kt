@@ -10,6 +10,7 @@ interface UserRepository {
     fun observeUser(): Flow<User?>
 
     suspend fun refreshUser(): Result<Unit>
+    suspend fun updateUser(name: String, email: String, imageUrl: String?): Result<User>
 
     suspend fun getToken(): String?
 

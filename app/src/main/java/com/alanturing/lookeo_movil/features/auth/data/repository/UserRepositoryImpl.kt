@@ -27,6 +27,24 @@ class UserRepositoryImpl @Inject constructor(
         }
     }
 
+    override suspend fun updateUser(name: String, email: String, imageUrl: String?): Result<User> {
+        val currentUser = _localDataSource.observeUser().first()
+            ?: return Result.failure(Exception("No hay usuario guardado en local"))
+
+        val optimisticUser = currentUser.copy(
+            name = name,
+            email = email,
+            imageUrl = imageUrl
+        )
+        _localDataSource.saveUser(optimisticUser)
+
+        val result = _remoteDataSource.updateUser(currentUser.id, name, email, imageUrl)
+        result.onSuccess { remoteUser ->
+            _localDataSource.saveUser(remoteUser)
+        }
+        return result
+    }
+
     override suspend fun getToken(): String? = _tokenLocalDataSource.getToken()
 
     override suspend fun login(email: String, password: String): Result<UserSession>  {
