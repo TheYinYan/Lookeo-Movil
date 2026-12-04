@@ -5,9 +5,6 @@ import androidx.compose.foundation.layout.*
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.verticalScroll
-import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.filled.Upload
-import androidx.compose.material.icons.outlined.PhotoCamera
 import androidx.compose.material3.*
 import androidx.compose.runtime.*
 import androidx.compose.ui.Modifier
@@ -22,6 +19,8 @@ import androidx.compose.ui.unit.sp
 import androidx.hilt.lifecycle.viewmodel.compose.hiltViewModel
 import coil.compose.AsyncImage
 import com.alanturing.lookeo_movil.core.ui.components.LookeoTopBar
+import com.alanturing.lookeo_movil.core.ui.icons.photo_camera
+import com.alanturing.lookeo_movil.core.ui.icons.upload
 import com.alanturing.lookeo_movil.core.ui.theme.LookeoBlack
 import com.alanturing.lookeo_movil.core.ui.theme.LookeoDarkSurface
 import com.alanturing.lookeo_movil.core.ui.theme.LookeoGold
@@ -216,7 +215,7 @@ fun BotonesFoto() {
             shape = RoundedCornerShape(12.dp),
         ) {
             Icon(
-                imageVector = Icons.Default.Upload,
+                imageVector = upload,
                 contentDescription = null,
                 modifier = Modifier.size(20.dp)
             )
@@ -240,7 +239,7 @@ fun BotonesFoto() {
             shape = RoundedCornerShape(12.dp),
         ) {
             Icon(
-                imageVector = Icons.Outlined.PhotoCamera,
+                imageVector = photo_camera,
                 contentDescription = null,
                 modifier = Modifier.size(20.dp)
             )
@@ -276,7 +275,7 @@ fun DropdownField(
                 onValueChange = {},
                 readOnly = true,
                 trailingIcon = { ExposedDropdownMenuDefaults.TrailingIcon(expanded = expanded) },
-                modifier = Modifier.menuAnchor().fillMaxWidth(),
+                modifier = Modifier.fillMaxWidth(),
                 colors = TextFieldDefaults.colors(
                     focusedContainerColor = LookeoDarkSurface,
                     unfocusedContainerColor = LookeoDarkSurface,

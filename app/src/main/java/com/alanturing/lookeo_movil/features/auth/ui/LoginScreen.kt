@@ -25,9 +25,6 @@ import androidx.compose.ui.res.stringResource
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import androidx.compose.ui.text.input.PasswordVisualTransformation
 import androidx.compose.material3.ButtonDefaults
-import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.filled.Person
-import androidx.compose.material.icons.filled.Lock
 import androidx.compose.material3.Icon
 import androidx.compose.material3.TextFieldDefaults
 import androidx.compose.foundation.Image
@@ -35,8 +32,6 @@ import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.imePadding
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.verticalScroll
-import androidx.compose.material.icons.filled.Visibility
-import androidx.compose.material.icons.filled.VisibilityOff
 import androidx.compose.material3.IconButton
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Scaffold
@@ -51,6 +46,10 @@ import androidx.compose.runtime.setValue
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.input.VisualTransformation
 import androidx.hilt.lifecycle.viewmodel.compose.hiltViewModel
+import com.alanturing.lookeo_movil.core.ui.icons.lock
+import com.alanturing.lookeo_movil.core.ui.icons.personbold
+import com.alanturing.lookeo_movil.core.ui.icons.visibility
+import com.alanturing.lookeo_movil.core.ui.icons.visibility_off
 import com.alanturing.lookeo_movil.core.ui.theme.LookeoGold
 import com.alanturing.lookeo_movil.core.ui.theme.LookeoBlack
 import com.alanturing.lookeo_movil.core.ui.theme.LookeoGray
@@ -144,7 +143,7 @@ fun LoginScreen(
                 value = uiState.userOrEmail,
                 onValueChange = { viewModel.onUserOrEmailChanged(it) },
                 placeholder = { Text(stringResource(id = R.string.login_user_placeholder)) },
-                leadingIcon = { Icon(Icons.Default.Person, contentDescription = null) },
+                leadingIcon = { Icon(personbold, contentDescription = null) },
                 shape = RoundedCornerShape(12.dp),
                 colors = TextFieldDefaults.colors(
                     unfocusedIndicatorColor = Color.Transparent,
@@ -157,8 +156,6 @@ fun LoginScreen(
             Text(
                 text = stringResource(id = R.string.login_password_label),
                 style = MaterialTheme.typography.labelMedium,
-                //fontFamily = InterRegular,
-                //fontSize = 15.sp,
                 color = LookeoGray
             )
 
@@ -176,13 +173,10 @@ fun LoginScreen(
                     viewModel.onPasswordChanged(it)
                 },
                 placeholder = { Text(stringResource(id = R.string.login_password_placeholder)) },
-                leadingIcon = { Icon(Icons.Default.Lock, contentDescription = null) },
+                leadingIcon = { Icon(lock, contentDescription = null) },
                 trailingIcon = {
                     IconButton(onClick = { passwordVisible = !passwordVisible }) {
-                        Icon(
-                            if (passwordVisible) Icons.Filled.Visibility else Icons.Filled.VisibilityOff,
-                            contentDescription = null
-                        )
+                        Icon(if (passwordVisible) visibility else visibility_off,contentDescription = null)
                     }
                 },
                 shape = RoundedCornerShape(12.dp),
@@ -218,8 +212,6 @@ fun LoginScreen(
                     text = stringResource(id = R.string.login_button),
                     style = MaterialTheme.typography.bodyMedium,
                     fontWeight = FontWeight.Bold,
-                    //fontFamily = InterBold,
-                    //fontSize = 15.sp,
                     color = LookeoBlack
                 )
             }

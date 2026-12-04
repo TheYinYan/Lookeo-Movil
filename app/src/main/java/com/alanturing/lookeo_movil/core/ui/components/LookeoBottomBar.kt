@@ -1,11 +1,6 @@
 package com.alanturing.lookeo_movil.core.ui.components
 
 import androidx.compose.foundation.layout.Column
-import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.outlined.FavoriteBorder
-import androidx.compose.material.icons.outlined.Home
-import androidx.compose.material.icons.outlined.PersonOutline
-import androidx.compose.material.icons.outlined.SpaceDashboard
 import androidx.compose.material3.HorizontalDivider
 import androidx.compose.material3.Icon
 import androidx.compose.material3.NavigationBar
@@ -15,6 +10,10 @@ import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.unit.dp
+import com.alanturing.lookeo_movil.core.ui.icons.favorite
+import com.alanturing.lookeo_movil.core.ui.icons.home
+import com.alanturing.lookeo_movil.core.ui.icons.person
+import com.alanturing.lookeo_movil.core.ui.icons.space_dashboard_2
 import com.alanturing.lookeo_movil.core.ui.theme.LookeoBlack
 import com.alanturing.lookeo_movil.core.ui.theme.LookeoGold
 import com.alanturing.lookeo_movil.core.ui.theme.LookeoGray
@@ -47,7 +46,7 @@ fun LookeoBottomBar(
                 colors = itemColors,
                 icon = {
                     Icon(
-                        imageVector = Icons.Outlined.Home,
+                        imageVector = home,
                         contentDescription = "Inicio"
                     )
                 },
@@ -59,7 +58,7 @@ fun LookeoBottomBar(
                 colors = itemColors,
                 icon = {
                     Icon(
-                        imageVector = Icons.Outlined.SpaceDashboard,
+                        imageVector = space_dashboard_2,
                         contentDescription = "Ropero"
                     )
                 },
@@ -71,7 +70,7 @@ fun LookeoBottomBar(
                 colors = itemColors,
                 icon = {
                     Icon(
-                        imageVector = Icons.Outlined.FavoriteBorder,
+                        imageVector = favorite,
                         contentDescription = "Favoritos"
                     )
                 },
@@ -83,7 +82,7 @@ fun LookeoBottomBar(
                 colors = itemColors,
                 icon = {
                     Icon(
-                        imageVector = Icons.Outlined.PersonOutline,
+                        imageVector = person,
                         contentDescription = "Perfil"
                     )
                 },

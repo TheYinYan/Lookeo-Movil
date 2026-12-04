@@ -7,12 +7,6 @@ import androidx.compose.foundation.layout.*
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.automirrored.filled.KeyboardArrowRight
-import androidx.compose.material.icons.automirrored.outlined.Logout
-import androidx.compose.material.icons.outlined.Checkroom
-import androidx.compose.material.icons.outlined.Home
-import androidx.compose.material.icons.outlined.Person
-import androidx.compose.material.icons.outlined.Settings
 import androidx.compose.material3.*
 import androidx.compose.runtime.*
 import androidx.compose.ui.Alignment
@@ -28,6 +22,9 @@ import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import coil.compose.AsyncImage
 import com.alanturing.lookeo_movil.core.ui.components.LookeoBottomBar
 import com.alanturing.lookeo_movil.core.ui.components.LookeoTopBar
+import com.alanturing.lookeo_movil.core.ui.icons.logout
+import com.alanturing.lookeo_movil.core.ui.icons.person
+import com.alanturing.lookeo_movil.core.ui.icons.settings
 import com.alanturing.lookeo_movil.core.ui.theme.*
 import com.alanturing.lookeo_movil.features.auth.data.model.User
 
@@ -107,14 +104,14 @@ fun ProfileScreen(
                     )
             ) {
                 ProfileButton(
-                    icon = Icons.Outlined.Settings,
+                    icon = settings,
                     text = "Ajustes",
                     onClick = onNavigateToSettings
                 )
                 HorizontalDivider(color = LookeoGray.copy(alpha = 0.1f))
 
                 ProfileButton(
-                    icon = Icons.AutoMirrored.Outlined.Logout,
+                    icon = logout,
                     text = "Cerrar sesión",
                     onClick = { confirmLogout = true }
                 )
@@ -161,7 +158,7 @@ fun ContainerUser(user: User) {
                 )
             } else {
                 Icon(
-                    imageVector = Icons.Outlined.Person,
+                    imageVector = person,
                     contentDescription = null,
                     tint = LookeoGold,
                     modifier = Modifier.size(48.dp)
@@ -258,7 +255,7 @@ fun ConfirmLogout(
             ) {
                 Icon(
                     modifier = Modifier.size(24.dp),
-                    imageVector = Icons.AutoMirrored.Outlined.Logout,
+                    imageVector = logout,
                     contentDescription = "cerrar sesión",
                     tint = LookeoGold
                 )

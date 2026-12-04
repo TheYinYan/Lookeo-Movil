@@ -16,12 +16,6 @@ import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.text.KeyboardOptions
 import androidx.compose.foundation.verticalScroll
-import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.filled.Lock
-import androidx.compose.material.icons.filled.Mail
-import androidx.compose.material.icons.filled.Person
-import androidx.compose.material.icons.filled.Visibility
-import androidx.compose.material.icons.filled.VisibilityOff
 import androidx.compose.material3.Button
 import androidx.compose.material3.ButtonDefaults
 import androidx.compose.material3.Checkbox
@@ -49,7 +43,6 @@ import androidx.compose.ui.text.input.KeyboardType
 import androidx.compose.ui.text.input.PasswordVisualTransformation
 import androidx.compose.ui.text.input.VisualTransformation
 import androidx.compose.ui.unit.dp
-import androidx.compose.ui.unit.sp
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import com.alanturing.lookeo_movil.R
 import com.alanturing.lookeo_movil.core.ui.theme.LookeoGold
@@ -59,6 +52,11 @@ import com.alanturing.lookeo_movil.core.ui.theme.LookeoDarkGrey
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.material3.CircularProgressIndicator
 import androidx.hilt.lifecycle.viewmodel.compose.hiltViewModel
+import com.alanturing.lookeo_movil.core.ui.icons.lock
+import com.alanturing.lookeo_movil.core.ui.icons.mail
+import com.alanturing.lookeo_movil.core.ui.icons.personbold
+import com.alanturing.lookeo_movil.core.ui.icons.visibility
+import com.alanturing.lookeo_movil.core.ui.icons.visibility_off
 
 @Composable
 fun RegisterScreen(
@@ -139,7 +137,7 @@ fun RegisterScreen(
 				value = uiState.username,
 				onValueChange = { viewModel.onUsernameChanged(it) },
 				placeholder = { Text(stringResource(id = R.string.register_user_placeholder)) },
-				leadingIcon = { Icon(Icons.Default.Person, contentDescription = null) },
+				leadingIcon = { Icon(personbold, contentDescription = null) },
 				shape = RoundedCornerShape(12.dp),
 				colors = TextFieldDefaults.colors(
 					unfocusedIndicatorColor = Color.Transparent,
@@ -158,7 +156,7 @@ fun RegisterScreen(
 				value = uiState.email,
 				onValueChange = { viewModel.onEmailChanged(it) },
 				placeholder = { Text(stringResource(id = R.string.register_email_placeholder)) },
-				leadingIcon = { Icon(Icons.Default.Mail, contentDescription = null) },
+				leadingIcon = { Icon(mail, contentDescription = null) },
 				shape = RoundedCornerShape(12.dp),
 				colors = TextFieldDefaults.colors(
 					unfocusedIndicatorColor = Color.Transparent,
@@ -188,14 +186,14 @@ fun RegisterScreen(
 				trailingIcon = {
 					IconButton(onClick = { passwordVisible = !passwordVisible }) {
 						Icon(
-							if (passwordVisible) Icons.Filled.Visibility
-							else Icons.Filled.VisibilityOff,
+							if (passwordVisible) visibility
+							else visibility_off,
 							contentDescription = null
 						)
 					}
 				},
 				placeholder = { Text(stringResource(id = R.string.register_password_placeholder)) },
-				leadingIcon = { Icon(Icons.Default.Lock, contentDescription = null) },
+				leadingIcon = { Icon(lock, contentDescription = null) },
 				shape = RoundedCornerShape(12.dp),
 				colors = TextFieldDefaults.colors(
 					unfocusedIndicatorColor = Color.Transparent,
@@ -224,14 +222,14 @@ fun RegisterScreen(
 				trailingIcon = {
 					IconButton(onClick = { confirmPasswordVisible = !confirmPasswordVisible }) {
 						Icon(
-							if (confirmPasswordVisible) Icons.Filled.Visibility
-							else Icons.Filled.VisibilityOff,
+							if (confirmPasswordVisible) visibility
+							else visibility_off,
 							contentDescription = null
 						)
 					}
 				},
 				placeholder = { Text(stringResource(id = R.string.register_password_confirm_placeholder)) },
-				leadingIcon = { Icon(Icons.Default.Lock, contentDescription = null) },
+				leadingIcon = { Icon(lock, contentDescription = null) },
 				shape = RoundedCornerShape(12.dp),
 				colors = TextFieldDefaults.colors(
 					unfocusedIndicatorColor = Color.Transparent,
@@ -272,7 +270,7 @@ fun RegisterScreen(
 
             Button(
 				enabled = !uiState.isLoading,
-				onClick = { viewModel.register() },  // NO onNavigateToHome
+				onClick = { viewModel.register() },
 				colors = ButtonDefaults.buttonColors(
 					containerColor = LookeoGold,
 					contentColor = LookeoBlack

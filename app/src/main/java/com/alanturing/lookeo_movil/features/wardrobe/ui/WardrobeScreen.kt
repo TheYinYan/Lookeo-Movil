@@ -15,9 +15,6 @@ import androidx.compose.foundation.lazy.grid.LazyVerticalGrid
 import androidx.compose.foundation.lazy.grid.items
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
-import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.filled.Favorite
-import androidx.compose.material.icons.filled.FavoriteBorder
 import androidx.compose.material3.Button
 import androidx.compose.material3.ButtonDefaults
 import androidx.compose.material3.Card
@@ -45,6 +42,8 @@ import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import coil.compose.AsyncImage
 import com.alanturing.lookeo_movil.core.ui.components.LookeoBottomBar
 import com.alanturing.lookeo_movil.core.ui.components.LookeoTopBar
+import com.alanturing.lookeo_movil.core.ui.icons.favorite
+import com.alanturing.lookeo_movil.core.ui.icons.favoriteBold
 import com.alanturing.lookeo_movil.core.ui.theme.LookeoGold
 import com.alanturing.lookeo_movil.core.ui.theme.LookeoBlack
 import com.alanturing.lookeo_movil.core.ui.theme.LookeoGray
@@ -297,7 +296,7 @@ fun PrendaCard(
 							)
 					) {
 						Icon(
-							imageVector = if (item.favorite) Icons.Filled.Favorite else Icons.Filled.FavoriteBorder,
+							imageVector = if (item.favorite) favoriteBold else favorite,
 							contentDescription = "Favorito",
 							tint = if (item.favorite) Color.Red else LookeoWhite,
 							modifier = Modifier.size(20.dp)
