@@ -1,4 +1,4 @@
-package com.alanturing.lookeo_movil.core.data.remote
+package com.alanturing.lookeo_movil.core.data.remote.model
 
 data class HealthResponse(
     val status: String,

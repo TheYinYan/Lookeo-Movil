@@ -1,10 +1,16 @@
 package com.alanturing.lookeo_movil.core.navigation
 
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.LaunchedEffect
+import androidx.compose.runtime.getValue
 import androidx.compose.ui.Modifier
+import androidx.hilt.lifecycle.viewmodel.compose.hiltViewModel
+import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import androidx.navigation.compose.NavHost
 import androidx.navigation.compose.composable
 import androidx.navigation.compose.rememberNavController
+import com.alanturing.lookeo_movil.features.auth.ui.AuthUiState
+import com.alanturing.lookeo_movil.features.auth.ui.AuthViewModel
 import com.alanturing.lookeo_movil.features.auth.ui.LoginScreen
 import com.alanturing.lookeo_movil.features.auth.ui.RegisterScreen
 import com.alanturing.lookeo_movil.features.home.ui.HomeScreen
@@ -12,73 +18,116 @@ import com.alanturing.lookeo_movil.features.profile.ui.ProfileScreen
 import com.alanturing.lookeo_movil.features.outfits.ui.OutfitsScreen
 import com.alanturing.lookeo_movil.features.wardrobe.ui.WardrobeScreen
 import com.alanturing.lookeo_movil.features.favorites.ui.FavoritesScreen
+import com.alanturing.lookeo_movil.features.items.ui.NewItemScreen
+import com.alanturing.lookeo_movil.features.items.ui.ItemDetailScreen
+import com.alanturing.lookeo_movil.features.settings.ui.SettingsScreen
 
 @Composable
 fun AppNavHost(modifier: Modifier = Modifier) {
+
     val navController = rememberNavController()
+    val authViewModel: AuthViewModel = hiltViewModel()
+    val authState by authViewModel.state.collectAsStateWithLifecycle()
 
-    NavHost(
-        navController = navController,
-        startDestination = Routes.Login,
-        modifier = modifier
-    ) {
+    LaunchedEffect(Unit) {
+        authViewModel.checkSession()
+    }
 
-        composable<Routes.Register> {
-            RegisterScreen (
-                onNavigateToHome = {navController.navigate(Routes.Home)},
+    val startDestination = when (authState) {
+        AuthUiState.Loading -> null
+        AuthUiState.Authenticated -> Routes.Home
+        AuthUiState.Unauthenticated -> Routes.Login
+    }
 
-                onNavigateToLogin = {navController.navigate(Routes.Login)}
-            )
-        }
+    if (startDestination != null) {
+        NavHost(
+            navController = navController,
+            startDestination = startDestination,
+            modifier = modifier
+        ) {
 
-        composable<Routes.Login> {
-            LoginScreen (
-                onNavigateToHome = {navController.navigate(Routes.Home)},
-                onNavigateToRegister = {navController.navigate(Routes.Register)}
-            )
-        }
+            composable<Routes.Register> {
+                RegisterScreen(
+                    onNavigateToHome = { navController.navigate(Routes.Home) },
 
-        composable<Routes.Home> {
-            HomeScreen(
-                onNavigateToProfile = { navController.navigate(Routes.Profile) },
-                onNavigateToWardrobe = { navController.navigate(Routes.Wardrobe) },
-                onNavigateToOutfits = { navController.navigate(Routes.Outfits) },
-                onNavigateToFavorites = { navController.navigate(Routes.Favorites) }
-            )
-        }
+                    onNavigateToLogin = { navController.navigate(Routes.Login) }
+                )
+            }
 
-        composable<Routes.Profile> {
-            ProfileScreen (
-                onNavigateToHome = {navController.navigate(Routes.Home)},
-                onNavigateToLogin = {navController.navigate(Routes.Login)}
-            )
-        }
+            composable<Routes.Login> {
+                LoginScreen(
+                    onNavigateToHome = { navController.navigate(Routes.Home) },
+                    onNavigateToRegister = { navController.navigate(Routes.Register) }
+                )
+            }
 
-        composable<Routes.Wardrobe> {
-            WardrobeScreen(
-                onNavigateToHome = { navController.navigate(Routes.Home) },
-                onNavigateToProfile = { navController.navigate(Routes.Profile) },
-                onNavigateToOutfits = { navController.navigate(Routes.Outfits) },
-                onNavigateToFavorites = { navController.navigate(Routes.Favorites) }
-            )
-        }
+            composable<Routes.Home> {
+                HomeScreen(
+                    onNavigateToProfile = { navController.navigate(Routes.Profile) },
+                    onNavigateToWardrobe = { navController.navigate(Routes.Wardrobe) },
+                    onNavigateToOutfits = { navController.navigate(Routes.Outfits) },
+                    onNavigateToFavorites = { navController.navigate(Routes.Favorites) }
+                )
+            }
 
-        composable<Routes.Outfits> {
-            OutfitsScreen(
-                onNavigateToHome = { navController.navigate(Routes.Home) },
-                onNavigateToProfile = { navController.navigate(Routes.Profile) },
-                onNavigateToWardrobe = { navController.navigate(Routes.Wardrobe) },
-                onNavigateToFavorites = { navController.navigate(Routes.Favorites) }
-            )
-        }
+            composable<Routes.Profile> {
+                ProfileScreen(
+                    onNavigateToHome = { navController.navigate(Routes.Home) },
+                    onNavigateToWardrobe = { navController.navigate(Routes.Wardrobe) },
+                    onNavigateToFavorites = { navController.navigate(Routes.Favorites) },
+                    onNavigateToLogin = { navController.navigate(Routes.Login) },
+                    onNavigateToSettings = {navController.navigate(Routes.Settings)}
+                )
+            }
 
-        composable<Routes.Favorites> {
-            FavoritesScreen(
-                onNavigateToHome = { navController.navigate(Routes.Home) },
-                onNavigateToProfile = { navController.navigate(Routes.Profile) },
-                onNavigateToWardrobe = { navController.navigate(Routes.Wardrobe) },
-                onNavigateToOutfits = { navController.navigate(Routes.Outfits) }
-            )
+            composable<Routes.Wardrobe> {
+                WardrobeScreen(
+                    onNavigateToHome = { navController.navigate(Routes.Home) },
+                    onNavigateToProfile = { navController.navigate(Routes.Profile) },
+                    onNavigateToOutfits = { navController.navigate(Routes.Outfits) },
+                    onNavigateToFavorites = { navController.navigate(Routes.Favorites) },
+                    onNavigateToNewItem = { navController.navigate(Routes.NewItem) },
+					onNavigateToItemDetail = { itemId ->
+						navController.navigate(Routes.DetailItem(itemId = itemId.toString()))
+					}
+                )
+            }
+
+            composable<Routes.NewItem> {
+                NewItemScreen(
+                    onNavigateToWardrobe = { navController.navigate(Routes.Wardrobe) },
+                )
+            }
+
+			composable<Routes.DetailItem> {
+				ItemDetailScreen(
+					onNavigateToWardrobe = { navController.navigate(Routes.Wardrobe) },
+				)
+			}
+
+            composable<Routes.Outfits> {
+                OutfitsScreen(
+                    onNavigateToHome = { navController.navigate(Routes.Home) },
+                    onNavigateToProfile = { navController.navigate(Routes.Profile) },
+                    onNavigateToWardrobe = { navController.navigate(Routes.Wardrobe) },
+                    onNavigateToFavorites = { navController.navigate(Routes.Favorites) }
+                )
+            }
+
+            composable<Routes.Favorites> {
+                FavoritesScreen(
+                    onNavigateToHome = { navController.navigate(Routes.Home) },
+                    onNavigateToProfile = { navController.navigate(Routes.Profile) },
+                    onNavigateToWardrobe = { navController.navigate(Routes.Wardrobe) },
+                    onNavigateToOutfits = { navController.navigate(Routes.Outfits) }
+                )
+            }
+
+            composable<Routes.Settings>{
+                SettingsScreen(
+                    onNavigateBack = { navController.popBackStack() },
+                )
+            }
         }
     }
 }

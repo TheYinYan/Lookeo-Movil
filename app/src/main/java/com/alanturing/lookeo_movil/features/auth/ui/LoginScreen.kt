@@ -23,20 +23,19 @@ import androidx.compose.ui.unit.dp
 import com.alanturing.lookeo_movil.R
 import androidx.compose.ui.res.stringResource
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
-import androidx.lifecycle.viewmodel.compose.viewModel
 import androidx.compose.ui.text.input.PasswordVisualTransformation
 import androidx.compose.material3.ButtonDefaults
-import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.filled.Person
-import androidx.compose.material.icons.filled.Lock
 import androidx.compose.material3.Icon
 import androidx.compose.material3.TextFieldDefaults
 import androidx.compose.foundation.Image
 import androidx.compose.foundation.background
-import androidx.compose.material.icons.filled.Visibility
-import androidx.compose.material.icons.filled.VisibilityOff
+import androidx.compose.foundation.layout.imePadding
+import androidx.compose.foundation.rememberScrollState
+import androidx.compose.foundation.verticalScroll
 import androidx.compose.material3.IconButton
+import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Scaffold
+import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.ui.Alignment
@@ -44,23 +43,35 @@ import androidx.compose.ui.draw.clip
 import androidx.compose.ui.layout.ContentScale
 import androidx.compose.ui.res.painterResource
 import androidx.compose.runtime.setValue
+import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.input.VisualTransformation
-import androidx.compose.ui.unit.sp
-import com.alanturing.lookeo_movil.core.ui.theme.InterBold
+import androidx.hilt.lifecycle.viewmodel.compose.hiltViewModel
+import com.alanturing.lookeo_movil.core.ui.icons.lock
+import com.alanturing.lookeo_movil.core.ui.icons.personbold
+import com.alanturing.lookeo_movil.core.ui.icons.visibility
+import com.alanturing.lookeo_movil.core.ui.icons.visibility_off
 import com.alanturing.lookeo_movil.core.ui.theme.LookeoGold
 import com.alanturing.lookeo_movil.core.ui.theme.LookeoBlack
 import com.alanturing.lookeo_movil.core.ui.theme.LookeoGray
 import com.alanturing.lookeo_movil.core.ui.theme.LookeoWhite
-import com.alanturing.lookeo_movil.core.ui.theme.InterRegular
 import com.alanturing.lookeo_movil.core.ui.theme.LookeoDarkGrey
-import com.alanturing.lookeo_movil.core.ui.theme.PlayfairDisplayRegular
-
 @Composable
 fun LoginScreen(
     onNavigateToHome: () -> Unit,
     onNavigateToRegister: () -> Unit
 ) {
-    val viewModel: LoginViewModel = viewModel()
+    val viewModel: LoginViewModel = hiltViewModel()
+
+    val uiState by viewModel.uiState.collectAsStateWithLifecycle()
+    val errorMessage = uiState.errorMessageResId?.let { stringResource(it) }
+        ?: uiState.errorMessage
+
+    LaunchedEffect(uiState.isSuccess) {
+        if (uiState.isSuccess) {
+            onNavigateToHome()
+            viewModel.resetSuccessState()
+        }
+    }
 
     Scaffold(
         topBar = {
@@ -74,8 +85,7 @@ fun LoginScreen(
             ) {
                 Text(
                     text = stringResource(id = R.string.app_logo),
-                    fontFamily = PlayfairDisplayRegular,
-                    fontSize = 50.sp,
+                    style = MaterialTheme.typography.displayMedium,
                     color = LookeoGold,
                 )
             }
@@ -87,11 +97,12 @@ fun LoginScreen(
                 .background(LookeoBlack)
                 .padding(innerPadding)
                 .padding(horizontal = 24.dp)
-                .padding(top = 10.dp),
+                .padding(top = 10.dp)
+                .imePadding()
+                .verticalScroll(rememberScrollState()),
 
             verticalArrangement = Arrangement.Top
         ) {
-            val date by viewModel.date.collectAsStateWithLifecycle()
 
             Image(
                 painter = painterResource(id = R.drawable.login_img),
@@ -108,8 +119,7 @@ fun LoginScreen(
 
             Text(
                 text = stringResource(id = R.string.login_welcome),
-                fontFamily = InterRegular,
-                fontSize = 18.sp,
+                style = MaterialTheme.typography.bodyMedium,
                 color = LookeoWhite
             )
 
@@ -124,17 +134,16 @@ fun LoginScreen(
 
             Text(
                 text = stringResource(id = R.string.login_user_label),
-                fontFamily = InterRegular,
-                fontSize = 15.sp,
+                style = MaterialTheme.typography.bodyMedium,
                 color = LookeoGray
             )
 
             TextField(
                 modifier = textFieldsModifier,
-                value = date.userName,
-                onValueChange = { viewModel.updateName(it) },
+                value = uiState.userOrEmail,
+                onValueChange = { viewModel.onUserOrEmailChanged(it) },
                 placeholder = { Text(stringResource(id = R.string.login_user_placeholder)) },
-                leadingIcon = { Icon(Icons.Default.Person, contentDescription = null) },
+                leadingIcon = { Icon(personbold, contentDescription = null) },
                 shape = RoundedCornerShape(12.dp),
                 colors = TextFieldDefaults.colors(
                     unfocusedIndicatorColor = Color.Transparent,
@@ -146,8 +155,7 @@ fun LoginScreen(
 
             Text(
                 text = stringResource(id = R.string.login_password_label),
-                fontFamily = InterRegular,
-                fontSize = 15.sp,
+                style = MaterialTheme.typography.labelMedium,
                 color = LookeoGray
             )
 
@@ -156,22 +164,19 @@ fun LoginScreen(
             TextField(
                 modifier = textFieldsModifier
                     .padding(bottom = 8.dp),
-                value = date.password,
+                value = uiState.password,
                 keyboardOptions = KeyboardOptions.Default.copy(
                     keyboardType = if (passwordVisible) KeyboardType.Text else KeyboardType.Password
                 ),
                 visualTransformation = if (passwordVisible) VisualTransformation.None else PasswordVisualTransformation(),
                 onValueChange = {
-                    viewModel.updatePassword(it)
+                    viewModel.onPasswordChanged(it)
                 },
                 placeholder = { Text(stringResource(id = R.string.login_password_placeholder)) },
-                leadingIcon = { Icon(Icons.Default.Lock, contentDescription = null) },
+                leadingIcon = { Icon(lock, contentDescription = null) },
                 trailingIcon = {
                     IconButton(onClick = { passwordVisible = !passwordVisible }) {
-                        Icon(
-                            if (passwordVisible) Icons.Filled.Visibility else Icons.Filled.VisibilityOff,
-                            contentDescription = null
-                        )
+                        Icon(if (passwordVisible) visibility else visibility_off,contentDescription = null)
                     }
                 },
                 shape = RoundedCornerShape(12.dp),
@@ -181,12 +186,21 @@ fun LoginScreen(
                 )
             )
 
+            if (errorMessage != null) {
+                Text(
+                    text = errorMessage,
+                    color = Color.Red,
+                    style = MaterialTheme.typography.bodySmall
+                )
+            }
+
             ForgotPasswordLink()
 
             Spacer(Modifier.height(26.dp))
 
             Button(
-                onClick = onNavigateToHome,
+                onClick = { viewModel.login() },
+                enabled = !uiState.isLoading,
                 colors = ButtonDefaults.buttonColors(
                     containerColor = LookeoGold,
                     contentColor = LookeoBlack
@@ -196,19 +210,19 @@ fun LoginScreen(
             ) {
                 Text(
                     text = stringResource(id = R.string.login_button),
-                    fontFamily = InterBold,
-                    fontSize = 15.sp,
+                    style = MaterialTheme.typography.bodyMedium,
+                    fontWeight = FontWeight.Bold,
                     color = LookeoBlack
                 )
             }
 
-            onRegister(onNavigateToRegister)
+            OnRegister(onNavigateToRegister)
         }
     }
 }
 
 @Composable
-fun onRegister(onNavigateToRegister: () -> Unit) {
+fun OnRegister(onNavigateToRegister: () -> Unit) {
     Spacer(Modifier.height(16.dp))
     Row (
         modifier = Modifier.fillMaxWidth(),
@@ -217,14 +231,13 @@ fun onRegister(onNavigateToRegister: () -> Unit) {
     ){
         Text(
             text = stringResource(id = R.string.login_register_button) +" ",
-            fontFamily = InterRegular,
-            fontSize = 15.sp,
+            style = MaterialTheme.typography.bodyMedium,
             color = LookeoGray
         )
         Text(
             text = stringResource(id = R.string.login_register_button_link),
-            fontFamily = InterBold,
-            fontSize = 15.sp,
+            style = MaterialTheme.typography.bodyMedium,
+            fontWeight = FontWeight.Bold,
             color = LookeoGold,
             modifier = Modifier.clickable {
                 onNavigateToRegister()
@@ -241,8 +254,7 @@ fun ForgotPasswordLink() {
     ) {
         Text(
             text = stringResource(id = R.string.login_forgot_password),
-            fontFamily = InterRegular,
-            fontSize = 14.sp,
+            style = MaterialTheme.typography.bodyMedium,
             color = LookeoGray,
             modifier = Modifier.clickable {
                 // TODO Falta implementar Restaurar contraseña
