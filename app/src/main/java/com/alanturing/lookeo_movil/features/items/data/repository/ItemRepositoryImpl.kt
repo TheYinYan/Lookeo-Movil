@@ -5,7 +5,7 @@ import com.alanturing.lookeo_movil.features.items.data.local.datasource.ItemLoca
 import com.alanturing.lookeo_movil.features.items.data.model.Item
 import com.alanturing.lookeo_movil.features.items.data.remote.ItemRemoteDataSource
 import com.alanturing.lookeo_movil.features.items.data.remote.model.CreateItemBody
-import com.alanturing.lookeo_movil.features.items.data.model.SyncStatus
+import com.alanturing.lookeo_movil.core.data.model.SyncStatus
 import kotlinx.coroutines.ExperimentalCoroutinesApi
 import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.filterNotNull
@@ -194,7 +194,8 @@ class ItemRepositoryImpl @Inject constructor(
 						)
 					}
 				}
-				SyncStatus.SYNCED -> Unit
+				SyncStatus.SYNCED -> Unit,
+				SyncStatus.PENDING_DELETE -> Unit
 			}
 		}
 		return Result.success(Unit)

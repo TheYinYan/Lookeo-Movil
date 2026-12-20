@@ -3,7 +3,7 @@ package com.alanturing.lookeo_movil.core.data.local
 import androidx.room3.Entity
 import androidx.room3.PrimaryKey
 import com.alanturing.lookeo_movil.features.items.data.model.Item
-import com.alanturing.lookeo_movil.features.items.data.model.SyncStatus
+import com.alanturing.lookeo_movil.core.data.model.SyncStatus
 
 @Entity(tableName = "item")
 data class ItemEntity(
