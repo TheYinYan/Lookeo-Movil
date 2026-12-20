@@ -149,24 +149,24 @@ class ItemRepositoryImpl @Inject constructor(
 	override suspend fun syncPending(): Result<Unit> {
 		val pending = localDataSource.getPendingItems()
 
-		for (item in pending) {
-			when (item.syncStatus) {
+		for ((id, userId, tipo, category, color, temporada, ocasion, notas, imageUrl, favorite, createdAt, syncStatus) in pending) {
+			when (syncStatus) {
 				SyncStatus.PENDING_CREATE -> {
 					val body = buildBody(
-						tipo = item.tipo,
-						category = item.category,
-						color = item.color,
-						temporada = item.temporada,
-						ocasion = item.ocasion,
-						notas = item.notas,
-						imageUrl = item.imageUrl,
-						favorite = item.favorite,
+						tipo = tipo,
+						category = category,
+						color = color,
+						temporada = temporada,
+						ocasion = ocasion,
+						notas = notas,
+						imageUrl = imageUrl,
+						favorite = favorite,
 					)
 					remoteDataSource.createItem(body).onSuccess { created ->
-						localDataSource.deleteItemById(item.id)
+						localDataSource.deleteItemById(id)
 						localDataSource.saveItem(
 							created.copy(
-								userId = if (created.userId <= 0) item.userId else created.userId,
+								userId = if (created.userId <= 0) userId else created.userId,
 								syncStatus = SyncStatus.SYNCED,
 							)
 						)
@@ -175,26 +175,26 @@ class ItemRepositoryImpl @Inject constructor(
 
 				SyncStatus.PENDING_UPDATE -> {
 					val body = buildBody(
-						tipo = item.tipo,
-						category = item.category,
-						color = item.color,
-						temporada = item.temporada,
-						ocasion = item.ocasion,
-						notas = item.notas,
-						imageUrl = item.imageUrl,
-						favorite = item.favorite,
+						tipo = tipo,
+						category = category,
+						color = color,
+						temporada = temporada,
+						ocasion = ocasion,
+						notas = notas,
+						imageUrl = imageUrl,
+						favorite = favorite,
 					)
-					remoteDataSource.updateItem(item.id, body).onSuccess { updated ->
+					remoteDataSource.updateItem(id, body).onSuccess { updated ->
 						localDataSource.saveItem(
 							updated.copy(
-								userId = if (updated.userId <= 0) item.userId else updated.userId,
+								userId = if (updated.userId <= 0) userId else updated.userId,
 								syncStatus = SyncStatus.SYNCED,
-								createdAt = item.createdAt,
+								createdAt = createdAt,
 							)
 						)
 					}
 				}
-				SyncStatus.SYNCED -> Unit,
+				SyncStatus.SYNCED -> Unit
 				SyncStatus.PENDING_DELETE -> Unit
 			}
 		}
