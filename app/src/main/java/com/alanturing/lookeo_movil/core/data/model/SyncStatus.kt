@@ -1,4 +1,4 @@
-package com.alanturing.lookeo_movil.features.items.data.model
+package com.alanturing.lookeo_movil.core.data.model
 
 enum class SyncStatus {
 	SYNCED,

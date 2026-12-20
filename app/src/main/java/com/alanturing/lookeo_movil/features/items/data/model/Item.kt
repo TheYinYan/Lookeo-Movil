@@ -1,3 +1,5 @@
+package com.alanturing.lookeo_movil.features.items.data.model
+
 import com.alanturing.lookeo_movil.core.data.model.SyncStatus
 
 data class Item(
