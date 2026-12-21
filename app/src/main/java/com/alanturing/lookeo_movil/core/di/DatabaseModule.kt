@@ -27,6 +27,13 @@ class DatabaseModule {
 
     @Provides
     fun providesUserDao(db: UserDatabase) = db.userDao()
+
     @Provides
     fun providesItemDao(db: UserDatabase) = db.itemDao()
+
+	@Provides
+	fun providesOutfitDao(db: UserDatabase) = db.outfitDao()
+
+	@Provides
+	fun providesOutfitItemDao(db: UserDatabase) = db.outfitItemDao()
 }
