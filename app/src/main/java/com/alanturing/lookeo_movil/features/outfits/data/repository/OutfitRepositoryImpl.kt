@@ -83,12 +83,12 @@ class OutfitRepositoryImpl @Inject constructor(
 
     override suspend fun createOutfit(
         name: String,
-		description: String = "",
-		season: String,
-		style: String,
-		itemIds: List<Int>,
-		favorite: Boolean = false,
-		imageUrl: String?,
+        description: String,
+        season: String,
+        style: String,
+        itemIds: List<Int>,
+        favorite: Boolean,
+        imageUrl: String?,
     ): Result<Outfit> {
         val token = userRepository.getToken()
         if (token.isNullOrBlank()) {
