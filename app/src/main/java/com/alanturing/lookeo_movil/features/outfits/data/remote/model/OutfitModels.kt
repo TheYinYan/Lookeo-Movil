@@ -2,46 +2,44 @@ package com.alanturing.lookeo_movil.features.outfits.data.remote.model
 
 import com.alanturing.lookeo_movil.core.data.model.SyncStatus
 import com.alanturing.lookeo_movil.features.outfits.data.model.Outfit
-import com.google.gson.annotations.SerializedName
-import kotlin.Int
 
 data class CreateOutfitBody(
     val name: String,
-    val description: String = "",
-    val season: String,
-    val style: String,
+    val description: String? = null,
+    val season: List<String>,
+    val style: List<String>,
     val favorite: Boolean = false,
     val imageUrl: String? = null,
-    val createdAt: Long = System.currentTimeMillis(),
-    val itemIds: List<Int> = emptyList(),
-    val syncStatus: SyncStatus = SyncStatus.SYNCED,
+    val itemIds: List<Int>,
+)
+
+data class OutfitItemResponse(
+	val id: Int,
+	val position: Int = 0,
 )
 
 data class OutfitResponse(
     val id: Int,
-    @SerializedName("userId", alternate = ["user_id"])
-    val userId: Int = 0,
     val name: String,
-    val description: String = "",
-    val season: String,
-    val style: String,
+    val description: String? = null,
+    val season: List<String> = emptyList(),
+    val style: List<String> = emptyList(),
     val favorite: Boolean = false,
     val imageUrl: String? = null,
-    val createdAt: Long = System.currentTimeMillis(),
-    val itemIds: List<Int> = emptyList(),
-    val syncStatus: SyncStatus = SyncStatus.SYNCED,
+    val createdAt: String? = null,
+    val items: List<OutfitItemResponse> = emptyList(),
 )
 
 fun OutfitResponse.toModel(): Outfit = Outfit(
     id = id,
-    userId = userId,
+    userId = 0,
     name = name,
-    description = description,
+    description = description.orEmpty(),
     season = season.joinToString(", "),
-    style = style,
+    style = style.joinToString(", "),
     favorite = favorite,
-    imageUrl = imageUrl.firstOrNull(),
+    imageUrl = imageUrl,
     createdAt = System.currentTimeMillis(),
-    itemsIds =
-
+    itemIds = items.sortedBy { it.position }.map { it.id },
+	syncStatus = SyncStatus.SYNCED,
 )
