@@ -26,6 +26,15 @@ interface OutfitDao {
     @Query("DELETE FROM outfit WHERE id = :id")
     suspend fun deleteById(id: Int)
 
+	@Query("SELECT * FROM outfit WHERE userId = :userId")
+	suspend fun getByUser(userId: Int): List<OutfitEntity>
+
+	@Query("DELETE FROM outfit WHERE userId = :userId")
+	suspend fun clearByUser(userId: Int)
+
+	@Query("SELECT * FROM outfit WHERE userId = :userId AND syncStatus = 'SYNCED'")
+	suspend fun getSyncedByUser(userId: Int): List<OutfitEntity>
+
     @Query("DELETE FROM outfit WHERE userId = :userId AND syncStatus = 'SYNCED'")
     suspend fun clearSyncedByUser(userId: Int)
 }
