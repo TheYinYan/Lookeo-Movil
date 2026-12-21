@@ -10,7 +10,7 @@
 
     <!-- Texto Login -->
     <string name="login_welcome">Bienvenido a tu armario</string>
-    <string name="login_user_label">Usuario</string>
+    <string name="login_user_label">User</string>
     <string name="login_password_label">Contraseña</string>
     <string name="login_button">Iniciar sesión</string>
     <string name="login_register_button">¿Aún no tienes cuenta? </string>

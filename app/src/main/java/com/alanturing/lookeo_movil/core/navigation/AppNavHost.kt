@@ -8,6 +8,7 @@ import androidx.hilt.lifecycle.viewmodel.compose.hiltViewModel
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import androidx.navigation.compose.NavHost
 import androidx.navigation.compose.composable
+import androidx.navigation.compose.navigation
 import androidx.navigation.compose.rememberNavController
 import com.alanturing.lookeo_movil.features.auth.ui.AuthUiState
 import com.alanturing.lookeo_movil.features.auth.ui.AuthViewModel
@@ -64,7 +65,7 @@ fun AppNavHost(modifier: Modifier = Modifier) {
             composable<Routes.Home> {
                 HomeScreen(
                     onNavigateToProfile = { navController.navigate(Routes.Profile) },
-                    onNavigateToWardrobe = { navController.navigate(Routes.Wardrobe) },
+                    onNavigateToWardrobe = { navController.navigate(Routes.WardrobeFeature) },
                     onNavigateToOutfits = { navController.navigate(Routes.Outfits) },
                     onNavigateToFavorites = { navController.navigate(Routes.Favorites) }
                 )
@@ -73,43 +74,48 @@ fun AppNavHost(modifier: Modifier = Modifier) {
             composable<Routes.Profile> {
                 ProfileScreen(
                     onNavigateToHome = { navController.navigate(Routes.Home) },
-                    onNavigateToWardrobe = { navController.navigate(Routes.Wardrobe) },
+                    onNavigateToWardrobe = { navController.navigate(Routes.WardrobeFeature) },
                     onNavigateToFavorites = { navController.navigate(Routes.Favorites) },
                     onNavigateToLogin = { navController.navigate(Routes.Login) },
                     onNavigateToSettings = {navController.navigate(Routes.Settings)}
                 )
             }
 
-            composable<Routes.Wardrobe> {
-                WardrobeScreen(
-                    onNavigateToHome = { navController.navigate(Routes.Home) },
-                    onNavigateToProfile = { navController.navigate(Routes.Profile) },
-                    onNavigateToOutfits = { navController.navigate(Routes.Outfits) },
-                    onNavigateToFavorites = { navController.navigate(Routes.Favorites) },
-                    onNavigateToNewItem = { navController.navigate(Routes.NewItem) },
-					onNavigateToItemDetail = { itemId ->
-						navController.navigate(Routes.DetailItem(itemId = itemId.toString()))
-					}
-                )
-            }
+            // Subgrafos? Intentad haer como esto
+            navigation<Routes.WardrobeFeature>(
+                startDestination = Routes.Wardrobe
+            ) {
+                composable<Routes.Wardrobe> {
+                    WardrobeScreen(
+                        onNavigateToHome = { navController.navigate(Routes.Home) },
+                        onNavigateToProfile = { navController.navigate(Routes.Profile) },
+                        onNavigateToOutfits = { navController.navigate(Routes.Outfits) },
+                        onNavigateToFavorites = { navController.navigate(Routes.Favorites) },
+                        onNavigateToNewItem = { navController.navigate(Routes.NewItem) },
+                        onNavigateToItemDetail = { itemId ->
+                            navController.navigate(Routes.DetailItem(itemId = itemId.toString()))
+                        }
+                    )
+                }
 
-            composable<Routes.NewItem> {
-                NewItemScreen(
-                    onNavigateToWardrobe = { navController.navigate(Routes.Wardrobe) },
-                )
-            }
+                composable<Routes.NewItem> {
+                    NewItemScreen(
+                        onNavigateToWardrobe = { navController.navigate(Routes.Wardrobe) },
+                    )
+                }
 
-			composable<Routes.DetailItem> {
-				ItemDetailScreen(
-					onNavigateToWardrobe = { navController.navigate(Routes.Wardrobe) },
-				)
-			}
+                composable<Routes.DetailItem> {
+                    ItemDetailScreen(
+                        onNavigateToWardrobe = { navController.navigate(Routes.Wardrobe) },
+                    )
+                }
+            }
 
             composable<Routes.Outfits> {
                 OutfitsScreen(
                     onNavigateToHome = { navController.navigate(Routes.Home) },
                     onNavigateToProfile = { navController.navigate(Routes.Profile) },
-                    onNavigateToWardrobe = { navController.navigate(Routes.Wardrobe) },
+                    onNavigateToWardrobe = { navController.navigate(Routes.WardrobeFeature) },
                     onNavigateToFavorites = { navController.navigate(Routes.Favorites) }
                 )
             }
@@ -118,7 +124,7 @@ fun AppNavHost(modifier: Modifier = Modifier) {
                 FavoritesScreen(
                     onNavigateToHome = { navController.navigate(Routes.Home) },
                     onNavigateToProfile = { navController.navigate(Routes.Profile) },
-                    onNavigateToWardrobe = { navController.navigate(Routes.Wardrobe) },
+                    onNavigateToWardrobe = { navController.navigate(Routes.WardrobeFeature) },
                     onNavigateToOutfits = { navController.navigate(Routes.Outfits) }
                 )
             }

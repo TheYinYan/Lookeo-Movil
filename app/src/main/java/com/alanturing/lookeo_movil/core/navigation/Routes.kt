@@ -4,7 +4,7 @@ import kotlinx.serialization.Serializable
 @Serializable
 sealed class Routes(){
     @Serializable
-    object Home
+    object Home: Routes()
 
     @Serializable
     object Login
@@ -28,7 +28,10 @@ sealed class Routes(){
     object NewItem
 
     @Serializable
-    object Favorites
+    object Favorites // Deben heredar de Routes
+
+    @Serializable
+    object WardrobeFeature: Routes()
 
     @Serializable
     data class DetailItem(val itemId: String) //: Routes("ItemDetailScreen/${itemId}")

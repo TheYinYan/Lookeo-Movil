@@ -20,7 +20,7 @@ class DatabaseModule {
         @ApplicationContext context: Context
     ): UserDatabase = Room.databaseBuilder<UserDatabase>(
         context = context,
-        name = "user-db"
+        name = "lookeo-db"
     )
         .fallbackToDestructiveMigration(true)
         .build()
