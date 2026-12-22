@@ -89,19 +89,23 @@ fun OutfitDetailScreen(
                 uiState.errorMessage != null && !uiState.isLoaded -> {
                     Text(
                         text = uiState.errorMessage ?: "",
-                        color = LookeoGray,
+                        color = Color.Red,
+                        style = MaterialTheme.typography.bodyMedium,
                     )
                 }
                 !uiState.isLoaded -> {
                     Text(
                         text = "Cargando outfit...",
                         color = LookeoWhite,
+                        style = MaterialTheme.typography.bodyMedium,
                     )
                 }
                 else -> {
                     Text(
                         text = "Editar outfit",
                         color = LookeoWhite,
+                        style = MaterialTheme.typography.displaySmall,
+                        modifier = Modifier.padding(bottom = 12.dp),
                     )
 
                     AsyncImage(
@@ -113,6 +117,8 @@ fun OutfitDetailScreen(
                             .height(130.dp)
                             .clip(RoundedCornerShape(8.dp)),
                     )
+
+                    Spacer(modifier = Modifier.height(16.dp))
 
                     OutlinedTextField(
                         value = uiState.name,
@@ -130,6 +136,8 @@ fun OutfitDetailScreen(
                         ),
                         shape = RoundedCornerShape(12.dp),
                     )
+
+                    Spacer(modifier = Modifier.height(16.dp))
 
                     OutlinedTextField(
                         value = uiState.description,
@@ -149,6 +157,8 @@ fun OutfitDetailScreen(
                         shape = RoundedCornerShape(12.dp),
                     )
 
+                    Spacer(modifier = Modifier.height(16.dp))
+
 					DropdownField(
                         label = "Temporada",
                         selectedOption = uiState.season,
@@ -156,6 +166,8 @@ fun OutfitDetailScreen(
                         onOptionSelected = { viewModel.onSeasonChanged(it) },
                         modifier = Modifier.fillMaxWidth(),
                     )
+
+                    Spacer(modifier = Modifier.height(16.dp))
 
                     DropdownField(
                         label = "Estilo",
@@ -165,13 +177,19 @@ fun OutfitDetailScreen(
                         modifier = Modifier.fillMaxWidth(),
                     )
 
+                    Spacer(modifier = Modifier.height(16.dp))
+
 					Text(
                         text = "Prendas",
                         color = LookeoWhite,
+                        style = MaterialTheme.typography.titleMedium,
+                        modifier = Modifier.padding(bottom = 8.dp),
                     )
                     Text(
                         text = "Elige 1 parte superior, 1 parte inferior, 1 calzado y, si quieres, 1 complemento.",
                         color = LookeoGray,
+                        style = MaterialTheme.typography.bodySmall,
+                        modifier = Modifier.padding(bottom = 12.dp),
                     )
 
                     val categories = listOf("Parte superior", "Parte inferior", "Calzado", "Complementos")
@@ -184,6 +202,8 @@ fun OutfitDetailScreen(
 						Text(
 							text = category,
 							color = LookeoGold,
+							style = MaterialTheme.typography.labelMedium,
+							modifier = Modifier.padding(top = 8.dp, bottom = 8.dp),
 						)
 
 						Card(
@@ -202,6 +222,7 @@ fun OutfitDetailScreen(
 										"Elegir ${category.lowercase()}"
 									},
 									color = LookeoWhite,
+									style = MaterialTheme.typography.bodyMedium,
 									modifier = Modifier.padding(12.dp),
 								)
 							} else {
@@ -223,11 +244,14 @@ fun OutfitDetailScreen(
 									Text(
 										text = selectedItem.tipo,
 										color = LookeoWhite,
+										style = MaterialTheme.typography.bodyMedium,
 									)
 								}
 							}
 						}
 					}
+
+                    Spacer(modifier = Modifier.height(16.dp))
 
 					Button(
                         onClick = { viewModel.onFavoriteChanged() },
@@ -245,8 +269,11 @@ fun OutfitDetailScreen(
 							text = error,
                             color = Color.Red,
 					        style = MaterialTheme.typography.bodyMedium,
+                            modifier = Modifier.padding(top = 8.dp),
                         )
                     }
+
+                    Spacer(modifier = Modifier.height(16.dp))
 
                     Button(
                         onClick = { viewModel.saveOutfit() },
@@ -267,6 +294,8 @@ fun OutfitDetailScreen(
                             Text("Guardar cambios", color = LookeoBlack)
                         }
                     }
+
+                    Spacer(modifier = Modifier.height(16.dp))
 
                     Button(
                         onClick = { showDeleteDialog = true },

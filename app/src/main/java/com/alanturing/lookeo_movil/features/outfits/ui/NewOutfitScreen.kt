@@ -216,6 +216,7 @@ fun NewOutfitScreen(
 								"Elegir ${category.lowercase()}"
 							},
 							color = LookeoWhite,
+							style = MaterialTheme.typography.bodyMedium,
 							modifier = Modifier.padding(12.dp),
 						)
 					} else {
@@ -237,6 +238,7 @@ fun NewOutfitScreen(
 							Text(
 								text = selectedItem.tipo,
 								color = LookeoWhite,
+								style = MaterialTheme.typography.bodyMedium,
 							)
 						}
 					}
@@ -249,7 +251,7 @@ fun NewOutfitScreen(
 				Text(
 					text = error,
 					color = Color.Red,
-					style = MaterialTheme.typography.bodySmall,
+					style = MaterialTheme.typography.bodyMedium,
 					modifier = Modifier.padding(top = 8.dp),
 				)
 			}
