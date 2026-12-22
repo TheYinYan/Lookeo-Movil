@@ -20,6 +20,7 @@ import com.alanturing.lookeo_movil.features.wardrobe.ui.WardrobeScreen
 import com.alanturing.lookeo_movil.features.favorites.ui.FavoritesScreen
 import com.alanturing.lookeo_movil.features.items.ui.NewItemScreen
 import com.alanturing.lookeo_movil.features.outfits.ui.NewOutfitScreen
+import com.alanturing.lookeo_movil.features.outfits.ui.OutfitDetailScreen
 import com.alanturing.lookeo_movil.features.items.ui.ItemDetailScreen
 import com.alanturing.lookeo_movil.features.settings.ui.SettingsScreen
 
@@ -113,11 +114,20 @@ fun AppNavHost(modifier: Modifier = Modifier) {
                     onNavigateToWardrobe = { navController.navigate(Routes.Wardrobe) },
                     onNavigateToFavorites = { navController.navigate(Routes.Favorites) },
 					onNavigateToNewOutfit = { navController.navigate(Routes.NewOutfit) },
+					onNavigateToOutfitDetail = { outfitId ->
+						navController.navigate(Routes.DetailOutfit(outfitId = outfitId.toString()))
+					},
                 )
             }
 
 			composable<Routes.NewOutfit> {
 				NewOutfitScreen(
+					onNavigateToOutfits = { navController.navigate(Routes.Outfits) },
+				)
+			}
+
+			composable<Routes.DetailOutfit> {
+				OutfitDetailScreen(
 					onNavigateToOutfits = { navController.navigate(Routes.Outfits) },
 				)
 			}

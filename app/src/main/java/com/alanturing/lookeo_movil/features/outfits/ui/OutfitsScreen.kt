@@ -59,6 +59,7 @@ fun OutfitsScreen(
     onNavigateToWardrobe: () -> Unit,
     onNavigateToFavorites: () -> Unit,
 	onNavigateToNewOutfit: () -> Unit,
+	onNavigateToOutfitDetail: (Int) -> Unit,
 	viewModel: OutfitsViewModel = hiltViewModel(),
 ) {
 	val outfits by viewModel.outfits.collectAsStateWithLifecycle()
@@ -180,7 +181,7 @@ fun OutfitsScreen(
 					items(outfits, key = { it.id }) { outfit ->
 						OutfitCard(
 							outfit = outfit,
-							onClick = { }, 
+							onClick = { onNavigateToOutfitDetail(outfit.id) },
 							onFavoriteClick = { viewModel.onFavoriteChanged(outfit) },
 						)
 					}

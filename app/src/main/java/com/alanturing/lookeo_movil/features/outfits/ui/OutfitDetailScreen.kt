@@ -1,6 +1,287 @@
 package com.alanturing.lookeo_movil.features.outfits.ui
 
-import com.alanturing.lookeo_movil.core.ui.theme.LookeoGold
+import androidx.compose.foundation.background
+import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.fillMaxSize
+import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.layout.size
+import androidx.compose.foundation.rememberScrollState
+import androidx.compose.foundation.verticalScroll
+import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.height
+import androidx.compose.foundation.shape.RoundedCornerShape
+import androidx.compose.material3.Button
+import androidx.compose.material3.ButtonDefaults
+import androidx.compose.material3.CircularProgressIndicator
+import androidx.compose.material3.MaterialTheme
+import androidx.compose.material3.Card
+import androidx.compose.material3.CardDefaults
+import androidx.compose.material3.Scaffold
+import androidx.compose.material3.Text
+import androidx.compose.material3.OutlinedTextField
+import androidx.compose.material3.OutlinedTextFieldDefaults
+import androidx.compose.material3.AlertDialog
+import androidx.compose.material3.TextButton
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.remember
+import androidx.compose.runtime.setValue
+import androidx.compose.runtime.Composable
+import androidx.compose.runtime.LaunchedEffect
+import androidx.compose.runtime.getValue
+import androidx.compose.ui.draw.clip
+import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.layout.ContentScale
+import androidx.compose.ui.Modifier
+import androidx.compose.ui.unit.dp
+import androidx.hilt.lifecycle.viewmodel.compose.hiltViewModel
+import androidx.lifecycle.compose.collectAsStateWithLifecycle
+import com.alanturing.lookeo_movil.core.ui.components.LookeoTopBar
 import com.alanturing.lookeo_movil.core.ui.theme.LookeoBlack
 import com.alanturing.lookeo_movil.core.ui.theme.LookeoGray
 import com.alanturing.lookeo_movil.core.ui.theme.LookeoWhite
+import com.alanturing.lookeo_movil.core.ui.theme.LookeoDarkSurface
+import com.alanturing.lookeo_movil.core.ui.theme.LookeoGold
+import com.alanturing.lookeo_movil.features.items.ui.DropdownField
+import coil.compose.AsyncImage
+
+@Composable
+fun OutfitDetailScreen(
+    onNavigateToOutfits: () -> Unit,
+    viewModel: OutfitDetailViewModel = hiltViewModel(),
+) {
+    val uiState by viewModel.uiState.collectAsStateWithLifecycle()
+    val items by viewModel.items.collectAsStateWithLifecycle()
+	var showDeleteDialog by remember { mutableStateOf(false) }
+
+    LaunchedEffect(uiState.isSuccess) {
+        if (uiState.isSuccess) {
+            viewModel.resetSuccessState()
+            onNavigateToOutfits()
+        }
+    }
+
+    Scaffold(
+        topBar = {
+            LookeoTopBar(onBackClick = onNavigateToOutfits)
+        }
+    ) { innerPadding ->
+        Column(
+            modifier = Modifier
+                .fillMaxSize()
+                .background(LookeoBlack)
+                .padding(innerPadding)
+                .padding(16.dp)
+                .verticalScroll(rememberScrollState()),
+        ) {
+            when {
+                uiState.errorMessage != null && !uiState.isLoaded -> {
+                    Text(
+                        text = uiState.errorMessage ?: "",
+                        color = LookeoGray,
+                    )
+                }
+                !uiState.isLoaded -> {
+                    Text(
+                        text = "Cargando outfit...",
+                        color = LookeoWhite,
+                    )
+                }
+                else -> {
+                    Text(
+                        text = "Editar outfit",
+                        color = LookeoWhite,
+                    )
+
+                    AsyncImage(
+                        model = uiState.imageUrl,
+                        contentDescription = uiState.name,
+                        contentScale = ContentScale.Crop,
+                        modifier = Modifier
+                            .fillMaxWidth()
+                            .height(130.dp)
+                            .clip(RoundedCornerShape(8.dp)),
+                    )
+
+                    OutlinedTextField(
+                        value = uiState.name,
+                        onValueChange = { viewModel.onNameChanged(it) },
+                        placeholder = { Text("Nombre del outfit", color = LookeoGray) },
+                        modifier = Modifier.fillMaxWidth(),
+                        singleLine = true,
+                        colors = OutlinedTextFieldDefaults.colors(
+                            focusedContainerColor = LookeoDarkSurface,
+                            unfocusedContainerColor = LookeoDarkSurface,
+                            focusedBorderColor = Color.Transparent,
+                            unfocusedBorderColor = Color.Transparent,
+                            focusedTextColor = LookeoWhite,
+                            unfocusedTextColor = LookeoWhite,
+                        ),
+                        shape = RoundedCornerShape(12.dp),
+                    )
+
+                    OutlinedTextField(
+                        value = uiState.description,
+                        onValueChange = { viewModel.onDescriptionChanged(it) },
+                        placeholder = { Text("Descripción (opcional)", color = LookeoGray) },
+                        modifier = Modifier
+                            .fillMaxWidth()
+                            .height(100.dp),
+                        colors = OutlinedTextFieldDefaults.colors(
+                            focusedContainerColor = LookeoDarkSurface,
+                            unfocusedContainerColor = LookeoDarkSurface,
+                            focusedBorderColor = Color.Transparent,
+                            unfocusedBorderColor = Color.Transparent,
+                            focusedTextColor = LookeoWhite,
+                            unfocusedTextColor = LookeoWhite,
+                        ),
+                        shape = RoundedCornerShape(12.dp),
+                    )
+
+					DropdownField(
+                        label = "Temporada",
+                        selectedOption = uiState.season,
+                        options = listOf("Primavera", "Verano", "Otoño", "Invierno"),
+                        onOptionSelected = { viewModel.onSeasonChanged(it) },
+                        modifier = Modifier.fillMaxWidth(),
+                    )
+
+                    DropdownField(
+                        label = "Estilo",
+                        selectedOption = uiState.style,
+                        options = listOf("Casual", "Formal", "Deportivo"),
+                        onOptionSelected = { viewModel.onStyleChanged(it) },
+                        modifier = Modifier.fillMaxWidth(),
+                    )
+
+					Text(
+                        text = "Prendas",
+                        color = LookeoWhite,
+                    )
+                    Text(
+                        text = "Elige 1 parte superior, 1 parte inferior, 1 calzado y, si quieres, 1 complemento.",
+                        color = LookeoGray,
+                    )
+
+                    if (items.isEmpty()) {
+                        Text(
+                            text = "Aún no tienes prendas en el ropero",
+                            color = LookeoGray,
+                        )
+                    } else {
+                        val categories = listOf("Parte superior", "Parte inferior", "Calzado", "Complementos")
+
+                        categories.forEach { category ->
+                            val categoryItems = items.filter { it.category == category }
+
+                            if (categoryItems.isNotEmpty()) {
+                                Text(
+                                    text = category,
+                                    color = LookeoGold,
+                                )
+
+                                categoryItems.forEach { item ->
+                                    val selected = item.id in uiState.selectedItemIds
+
+                                    Card(
+                                        onClick = { viewModel.onItemToggled(item) },
+                                        shape = RoundedCornerShape(12.dp),
+                                        colors = CardDefaults.cardColors(
+                                            containerColor = if (selected) LookeoGold else LookeoDarkSurface,
+                                        ),
+                                        modifier = Modifier
+                                            .fillMaxWidth()
+                                            .padding(bottom = 8.dp),
+                                    ) {
+                                        Text(
+                                            text = item.tipo,
+                                            color = if (selected) LookeoBlack else LookeoWhite,
+                                            modifier = Modifier.padding(12.dp),
+                                        )
+                                    }
+                                }
+                            }
+                        }
+                    }
+
+					Button(
+                        onClick = { viewModel.onFavoriteChanged() },
+                        modifier = Modifier.fillMaxWidth(),
+                        colors = ButtonDefaults.buttonColors(
+                            containerColor = LookeoDarkSurface,
+                            contentColor = LookeoWhite,
+                        ),
+                    ) {
+                        Text(if (uiState.favorite) "Quitar de favoritos" else "Añadir a favoritos")
+                    }
+
+                    uiState.errorMessage?.let { error ->
+                        Text(
+                            text = error,
+                            color = MaterialTheme.colorScheme.error,
+                        )
+                    }
+
+                    Button(
+                        onClick = { viewModel.saveOutfit() },
+                        enabled = !uiState.isLoading,
+                        modifier = Modifier
+                            .fillMaxWidth()
+                            .height(56.dp),
+                        colors = ButtonDefaults.buttonColors(containerColor = LookeoGold),
+                        shape = RoundedCornerShape(12.dp),
+                    ) {
+                        if (uiState.isLoading) {
+                            CircularProgressIndicator(
+                                color = LookeoBlack,
+                                modifier = Modifier.size(24.dp),
+                                strokeWidth = 2.dp,
+                            )
+                        } else {
+                            Text("Guardar cambios", color = LookeoBlack)
+                        }
+                    }
+
+                    Button(
+                        onClick = { showDeleteDialog = true },
+                        enabled = !uiState.isLoading,
+                        modifier = Modifier.fillMaxWidth(),
+                        colors = ButtonDefaults.buttonColors(
+                            containerColor = LookeoDarkSurface,
+                            contentColor = LookeoWhite,
+                        ),
+                    ) {
+                        Text("Borrar outfit")
+                    }
+                }
+            }
+        }
+    }
+
+	if (showDeleteDialog) {
+        AlertDialog(
+            onDismissRequest = { showDeleteDialog = false },
+            containerColor = LookeoDarkSurface,
+            title = {
+                Text("¿Borrar este outfit?", color = LookeoWhite)
+            },
+            text = {
+                Text("Esta acción no se puede deshacer.", color = LookeoGray)
+            },
+            confirmButton = {
+                TextButton(
+                    onClick = {
+                        showDeleteDialog = false
+                        viewModel.deleteOutfit()
+                    }
+                ) {
+                    Text("Borrar", color = LookeoGold)
+                }
+            },
+            dismissButton = {
+                TextButton(onClick = { showDeleteDialog = false }) {
+                    Text("Cancelar", color = LookeoWhite)
+                }
+            },
+        )
+    }
+}
