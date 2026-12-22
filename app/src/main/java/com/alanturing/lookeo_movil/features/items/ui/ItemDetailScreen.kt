@@ -14,6 +14,7 @@ import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.verticalScroll
+import androidx.compose.material3.AlertDialog
 import androidx.compose.material3.Button
 import androidx.compose.material3.ButtonDefaults
 import androidx.compose.material3.CircularProgressIndicator
@@ -22,9 +23,13 @@ import androidx.compose.material3.OutlinedTextField
 import androidx.compose.material3.OutlinedTextFieldDefaults
 import androidx.compose.material3.Scaffold
 import androidx.compose.material3.Text
+import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.remember
+import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.Color
@@ -49,6 +54,7 @@ fun ItemDetailScreen(
 	viewModel: ItemDetailViewModel = hiltViewModel(),
 ) {
 	val uiState by viewModel.uiState.collectAsStateWithLifecycle()
+	var showDeleteDialog by remember { mutableStateOf(false) }
 
 	LaunchedEffect(uiState.isSuccess) {
 		if (uiState.isSuccess) {
@@ -201,6 +207,19 @@ fun ItemDetailScreen(
 			Spacer(modifier = Modifier.height(16.dp))
 
 			Button(
+				onClick = { viewModel.onFavoriteChanged() },
+				modifier = Modifier.fillMaxWidth(),
+				colors = ButtonDefaults.buttonColors(
+					containerColor = LookeoDarkSurface,
+					contentColor = LookeoWhite,
+				),
+			) {
+				Text(if (uiState.favorite) "Quitar de favoritos" else "Añadir a favoritos")
+			}
+
+			Spacer(modifier = Modifier.height(16.dp))
+
+			Button(
 				onClick = { viewModel.saveItem() },
 				enabled = !uiState.isLoading && uiState.isLoaded,
 				modifier = Modifier
@@ -219,6 +238,50 @@ fun ItemDetailScreen(
 					Text("Guardar cambios", color = LookeoBlack)
 				}
 			}
+
+			Spacer(modifier = Modifier.height(16.dp))
+
+			Button(
+				onClick = { showDeleteDialog = true },
+				enabled = !uiState.isLoading,
+				modifier = Modifier.fillMaxWidth(),
+				colors = ButtonDefaults.buttonColors(
+					containerColor = LookeoDarkSurface,
+					contentColor = LookeoWhite,
+				),
+			) {
+				Text("Borrar Prenda")
+			}
+		}
+
+
+
+		if (showDeleteDialog) {
+			AlertDialog(
+				onDismissRequest = { showDeleteDialog = false },
+				containerColor = LookeoDarkSurface,
+				title = {
+					Text("¿Borrar este Prenda?", color = LookeoWhite)
+				},
+				text = {
+					Text("Esta acción no se puede deshacer.", color = LookeoGray)
+				},
+				confirmButton = {
+					TextButton(
+						onClick = {
+							showDeleteDialog = false
+							viewModel.deleteItem()
+						}
+					) {
+						Text("Borrar", color = LookeoGold)
+					}
+				},
+				dismissButton = {
+					TextButton(onClick = { showDeleteDialog = false }) {
+						Text("Cancelar", color = LookeoWhite)
+					}
+				},
+			)
 		}
 	}
 }

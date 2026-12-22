@@ -1,11 +1,11 @@
 package com.alanturing.lookeo_movil.features.items.data.repository
 
+import com.alanturing.lookeo_movil.core.data.model.SyncStatus
 import com.alanturing.lookeo_movil.features.auth.data.repository.UserRepository
 import com.alanturing.lookeo_movil.features.items.data.local.datasource.ItemLocalDataSource
 import com.alanturing.lookeo_movil.features.items.data.model.Item
 import com.alanturing.lookeo_movil.features.items.data.remote.ItemRemoteDataSource
 import com.alanturing.lookeo_movil.features.items.data.remote.model.CreateItemBody
-import com.alanturing.lookeo_movil.core.data.model.SyncStatus
 import kotlinx.coroutines.ExperimentalCoroutinesApi
 import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.filterNotNull
@@ -82,6 +82,20 @@ class ItemRepositoryImpl @Inject constructor(
 		)
 	}
 
+    override suspend fun deleteItem(id: Int): Result<Unit> {
+        val token = userRepository.getToken()
+        if (token.isNullOrBlank()) {
+            return Result.failure(Exception("No hay sesión activa"))
+        }
+
+        localDataSource.deleteItemById(id)
+        if (id < 0) {
+            return Result.success(Unit)
+        }
+
+        return remoteDataSource.deleteItem(id)
+    }
+
     override suspend fun createItem(
         tipo: String,
         category: String,
@@ -149,24 +163,24 @@ class ItemRepositoryImpl @Inject constructor(
 	override suspend fun syncPending(): Result<Unit> {
 		val pending = localDataSource.getPendingItems()
 
-		for ((id, userId, tipo, category, color, temporada, ocasion, notas, imageUrl, favorite, createdAt, syncStatus) in pending) {
-			when (syncStatus) {
+		for (item in pending) {
+			when (item.syncStatus) {
 				SyncStatus.PENDING_CREATE -> {
 					val body = buildBody(
-						tipo = tipo,
-						category = category,
-						color = color,
-						temporada = temporada,
-						ocasion = ocasion,
-						notas = notas,
-						imageUrl = imageUrl,
-						favorite = favorite,
+						tipo = item.tipo,
+						category = item.category,
+						color = item.color,
+						temporada = item.temporada,
+						ocasion = item.ocasion,
+						notas = item.notas,
+						imageUrl = item.imageUrl,
+						favorite = item.favorite,
 					)
 					remoteDataSource.createItem(body).onSuccess { created ->
-						localDataSource.deleteItemById(id)
+						localDataSource.deleteItemById(item.id)
 						localDataSource.saveItem(
 							created.copy(
-								userId = if (created.userId <= 0) userId else created.userId,
+								userId = if (created.userId <= 0) item.userId else created.userId,
 								syncStatus = SyncStatus.SYNCED,
 							)
 						)
@@ -175,26 +189,26 @@ class ItemRepositoryImpl @Inject constructor(
 
 				SyncStatus.PENDING_UPDATE -> {
 					val body = buildBody(
-						tipo = tipo,
-						category = category,
-						color = color,
-						temporada = temporada,
-						ocasion = ocasion,
-						notas = notas,
-						imageUrl = imageUrl,
-						favorite = favorite,
+						tipo = item.tipo,
+						category = item.category,
+						color = item.color,
+						temporada = item.temporada,
+						ocasion = item.ocasion,
+						notas = item.notas,
+						imageUrl = item.imageUrl,
+						favorite = item.favorite,
 					)
-					remoteDataSource.updateItem(id, body).onSuccess { updated ->
+					remoteDataSource.updateItem(item.id, body).onSuccess { updated ->
 						localDataSource.saveItem(
 							updated.copy(
-								userId = if (updated.userId <= 0) userId else updated.userId,
+								userId = if (updated.userId <= 0) item.userId else updated.userId,
 								syncStatus = SyncStatus.SYNCED,
-								createdAt = createdAt,
+								createdAt = item.createdAt,
 							)
 						)
 					}
 				}
-				SyncStatus.SYNCED -> Unit
+				SyncStatus.SYNCED,
 				SyncStatus.PENDING_DELETE -> Unit
 			}
 		}

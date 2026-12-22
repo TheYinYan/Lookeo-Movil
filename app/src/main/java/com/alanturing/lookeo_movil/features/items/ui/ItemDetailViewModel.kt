@@ -81,14 +81,41 @@ class ItemDetailViewModel @Inject constructor(
 		_uiState.update { it.copy(errorMessage = "Prenda no válida") }
 	}
 }
-	
+
+	fun deleteItem(onSuccess: () -> Unit = {}) {
+		val current = _uiState.value
+		if (current.isLoading || !current.isLoaded) return
+
+		viewModelScope.launch {
+			_uiState.update { it.copy(isLoading = true, errorMessage = null) }
+
+			itemRepository.deleteItem(current.itemId).fold(
+				onSuccess = {
+					_uiState.update { it.copy(isLoading = false, isSuccess = true) }
+					onSuccess()
+				},
+				onFailure = { error ->
+					_uiState.update {
+						it.copy(
+							isLoading = false,
+							errorMessage = error.message ?: "Error al eliminar la prenda",
+						)
+					}
+				},
+			)
+		}
+	}
+
+	fun onFavoriteChanged() {
+		_uiState.update { it.copy(favorite = !it.favorite, errorMessage = null) }
+	}
 
 	fun onTipoChanged(value: String) {
 		_uiState.update { it.copy(tipo = value, errorMessage = null) }
 	}
 
 	fun onCategoryChanged(value: String) {
-		_uiState.update { it.copy(category = value,tipo = "",errorMessage = null) }
+		_uiState.update { it.copy(category = value, tipo = "", errorMessage = null) }
 	}
 
 	fun onColorChanged(value: String) {

@@ -21,6 +21,8 @@ interface ItemRepository {
 
     suspend fun updateItem(item: Item): Result<Item>
 
+    suspend fun deleteItem(id: Int): Result<Unit>
+
     suspend fun refresh(): Result<Unit>
 
 	suspend fun syncPending(): Result<Unit>

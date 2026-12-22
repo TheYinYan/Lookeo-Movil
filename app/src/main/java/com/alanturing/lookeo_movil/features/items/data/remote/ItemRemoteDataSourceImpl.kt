@@ -54,4 +54,18 @@ class ItemRemoteDataSourceImpl @Inject constructor(
             Result.failure(e)
         }
     }
+
+    override suspend fun deleteItem(id: Int): Result<Unit> {
+        return try {
+            val response = api.deleteItem(id)
+            if (response.isSuccessful) {
+                Result.success(Unit)
+            } else {
+                val errorDetail = response.errorBody()?.string() ?: "Sin detalle"
+                Result.failure(Exception("Error ${response.code()}: $errorDetail"))
+            }
+        } catch (e: Exception) {
+            Result.failure(e)
+        }
+    }
 }
