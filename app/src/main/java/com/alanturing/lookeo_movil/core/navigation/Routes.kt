@@ -15,6 +15,9 @@ sealed class Routes(){
     @Serializable
     object Wardrobe
 
+	@Serializable
+	data class WardrobePicker(val category: String)
+
     @Serializable
     object Outfits
 

@@ -60,9 +60,17 @@ fun WardrobeScreen(
     onNavigateToProfile: () -> Unit,
     onNavigateToNewItem: () -> Unit,
 	onNavigateToItemDetail: (Int) -> Unit,
+	pickerCategory: String? = null,
+    onItemPicked: (Int) -> Unit = {},
+    onNavigateBack: () -> Unit = {},
     viewModel: WardrobeViewModel = hiltViewModel()
 ) {
     val items by viewModel.filteredItems.collectAsStateWithLifecycle()
+	val displayedItems = if (pickerCategory == null) {
+		items
+	} else {
+		items.filter { it.category == pickerCategory && it.id > 0 }
+	}
 	val filters by viewModel.filters.collectAsStateWithLifecycle()
 
 	var showFiltersSheet by remember { mutableStateOf(false) }
@@ -73,16 +81,20 @@ fun WardrobeScreen(
 
     Scaffold(
         topBar = {
-            LookeoTopBar()
+            LookeoTopBar(
+				onBackClick = if (pickerCategory != null) onNavigateBack else null
+			)
         },
         bottomBar = {
-            LookeoBottomBar(
-                selectedTab = "wardrobe",
-                onNavigateToHome = onNavigateToHome,
-                onNavigateToWardrobe = {},
-                onNavigateToFavorites = onNavigateToFavorites,
-                onNavigateToProfile = onNavigateToProfile
-            )
+			if (pickerCategory == null) {
+				LookeoBottomBar(
+					selectedTab = "wardrobe",
+					onNavigateToHome = onNavigateToHome,
+					onNavigateToWardrobe = {},
+					onNavigateToFavorites = onNavigateToFavorites,
+					onNavigateToProfile = onNavigateToProfile
+				)
+			}
         }
     ) { innerPadding ->
         Column(
@@ -94,56 +106,64 @@ fun WardrobeScreen(
         ) {
             Text("Tu colección personal", color = LookeoGold, style = MaterialTheme.typography.labelMedium, modifier = Modifier.padding(bottom = 12.dp))
             Text("Mi Ropero", color = LookeoWhite, style = MaterialTheme.typography.displaySmall, modifier = Modifier.padding(bottom = 12.dp))
-            Text("${items.size} prendas. Infinitas posibilidades.", color = LookeoGray, style = MaterialTheme.typography.labelMedium, modifier = Modifier.padding(bottom = 12.dp))
+            Text("${displayedItems.size} prendas. Infinitas posibilidades.", color = LookeoGray, style = MaterialTheme.typography.labelMedium, modifier = Modifier.padding(bottom = 12.dp))
 
-            Spacer(modifier = Modifier.height(16.dp))
+			if (pickerCategory == null) {
+				Spacer(modifier = Modifier.height(16.dp))
 
-            Button(
-                onClick = onNavigateToNewItem,
-                colors = ButtonDefaults.buttonColors(
-                    containerColor = LookeoGold,
-                    contentColor = LookeoBlack
-                ),
-                modifier = Modifier.fillMaxWidth()
-            ) {
-                Text("Nueva Prenda")
-            }
+				Button(
+					onClick = onNavigateToNewItem,
+					colors = ButtonDefaults.buttonColors(
+						containerColor = LookeoGold,
+						contentColor = LookeoBlack
+					),
+					modifier = Modifier.fillMaxWidth()
+				) {
+					Text("Nueva Prenda")
+				}
 
-            Spacer(modifier = Modifier.height(16.dp))
+				Spacer(modifier = Modifier.height(16.dp))
 
-			Button(
-				onClick = {
-					draftTipo = filters.tipo.toFilterLabel()
-					draftColor = filters.color.toFilterLabel()
-					draftTemporada = filters.temporada.toFilterLabel()
-					draftOcasion = filters.ocasion.toFilterLabel()
-					showFiltersSheet = true
-				},
-				colors = ButtonDefaults.buttonColors(
-					containerColor = LookeoGold,
-					contentColor = LookeoBlack,
-				),
-				modifier = Modifier.fillMaxWidth(),
-			) {
-				Text("Filtros")
+				Button(
+					onClick = {
+						draftTipo = filters.tipo.toFilterLabel()
+						draftColor = filters.color.toFilterLabel()
+						draftTemporada = filters.temporada.toFilterLabel()
+						draftOcasion = filters.ocasion.toFilterLabel()
+						showFiltersSheet = true
+					},
+					colors = ButtonDefaults.buttonColors(
+						containerColor = LookeoGold,
+						contentColor = LookeoBlack,
+					),
+					modifier = Modifier.fillMaxWidth(),
+				) {
+					Text("Filtros")
+				}
+
+				Spacer(modifier = Modifier.height(16.dp))
+
+				Button(
+					onClick = onNavigateToOutfits,
+					colors = ButtonDefaults.buttonColors(
+						containerColor = LookeoGold,
+						contentColor = LookeoBlack
+					),
+					modifier = Modifier.fillMaxWidth()
+				) {
+					Text("Ir a mis outfits")
+				}
+
+				Spacer(modifier = Modifier.height(20.dp))
 			}
 
-            Spacer(modifier = Modifier.height(16.dp))
-
-            Button(
-                onClick = onNavigateToOutfits,
-                colors = ButtonDefaults.buttonColors(
-                    containerColor = LookeoGold,
-                    contentColor = LookeoBlack
-                ),
-                modifier = Modifier.fillMaxWidth()
-            ) {
-                Text("Ir a mis outfits")
-            }
-
-            Spacer(modifier = Modifier.height(20.dp))
-
-			if (items.isEmpty() && filters.hasActiveFilters) {
+			if (displayedItems.isEmpty() && pickerCategory != null) {
+				Text(
+					text = "No tienes prendas de $pickerCategory. Añádelas en el ropero.",
+					color = LookeoGray,
+					style = MaterialTheme.typography.bodyMedium,
+				)
+			} else if (displayedItems.isEmpty() && filters.hasActiveFilters) {
 				Text(
 					text = "No hay prendas con estos filtros",
 					color = LookeoGray,
@@ -156,10 +176,16 @@ fun WardrobeScreen(
 					horizontalArrangement = Arrangement.spacedBy(12.dp),
 					modifier = Modifier.fillMaxSize()
 				) {
-					items(items, key = { it.id }) { prenda ->
+					items(displayedItems, key = { it.id }) { prenda ->
 						PrendaCard(
 							item = prenda,
-							onClick = { onNavigateToItemDetail(prenda.id) },
+							onClick = { 
+								if (pickerCategory != null) {
+									onItemPicked(prenda.id)
+								} else {
+									onNavigateToItemDetail(prenda.id)
+								}
+							},
 							onFavoriteClick = {viewModel.onFavoriteChanged(prenda)}
 						)
 					}

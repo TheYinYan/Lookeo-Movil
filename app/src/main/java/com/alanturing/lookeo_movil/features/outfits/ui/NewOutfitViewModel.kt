@@ -93,6 +93,28 @@ class NewOutfitViewModel @Inject constructor(
 		}
 	}
 
+	fun onItemSelected(item: Item) {
+		if (item.id <= 0) {
+			_uiState.update {
+				it.copy(errorMessage = "Esta prenda aún no se puede añadir. Inténtalo de nuevo en un momento.")
+			}
+			return
+		}
+
+		val currentIds = _uiState.value.selectedItemIds
+		val selectedItems = items.value.filter { it.id in currentIds }
+		val sameCategory = selectedItems.find { it.category == item.category }
+		val withoutSameCategory =
+			if (sameCategory != null) currentIds - sameCategory.id else currentIds
+			
+		_uiState.update {
+			it.copy(
+				selectedItemIds = withoutSameCategory + item.id,
+				errorMessage = null,
+			)
+		}
+	}
+
 	fun saveOutfit() {
 		val current = _uiState.value
 		if (current.isLoading) return

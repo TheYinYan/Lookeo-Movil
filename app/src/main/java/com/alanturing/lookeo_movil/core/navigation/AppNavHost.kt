@@ -9,6 +9,7 @@ import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import androidx.navigation.compose.NavHost
 import androidx.navigation.compose.composable
 import androidx.navigation.compose.rememberNavController
+import androidx.navigation.toRoute
 import com.alanturing.lookeo_movil.features.auth.ui.AuthUiState
 import com.alanturing.lookeo_movil.features.auth.ui.AuthViewModel
 import com.alanturing.lookeo_movil.features.auth.ui.LoginScreen
@@ -120,9 +121,42 @@ fun AppNavHost(modifier: Modifier = Modifier) {
                 )
             }
 
-			composable<Routes.NewOutfit> {
+			composable<Routes.NewOutfit> { backStackEntry ->
+				val pickedItemId by backStackEntry.savedStateHandle
+					.getStateFlow<Int?>("pickedItemId", null)
+					.collectAsStateWithLifecycle()
 				NewOutfitScreen(
 					onNavigateToOutfits = { navController.navigate(Routes.Outfits) },
+					onNavigateToWardrobePicker = { category ->
+						navController.navigate(Routes.WardrobePicker(category = category))
+					},
+					pickedItemId = pickedItemId,
+					onPickedItemConsumed = {
+						backStackEntry.savedStateHandle.remove<Int>("pickedItemId")
+					},
+				)
+			}
+
+			composable<Routes.WardrobePicker> { backStackEntry ->
+				val route = backStackEntry.toRoute<Routes.WardrobePicker>()
+
+				WardrobeScreen(
+					onNavigateToHome = { navController.navigate(Routes.Home) },
+					onNavigateToOutfits = { navController.navigate(Routes.Outfits) },
+					onNavigateToFavorites = { navController.navigate(Routes.Favorites) },
+					onNavigateToProfile = { navController.navigate(Routes.Profile) },
+					onNavigateToNewItem = { navController.navigate(Routes.NewItem) },
+					onNavigateToItemDetail = { itemId ->
+						navController.navigate(Routes.DetailItem(itemId = itemId.toString()))
+					},
+					pickerCategory = route.category,
+					onItemPicked = { itemId ->
+						navController.previousBackStackEntry
+							?.savedStateHandle
+							?.set("pickedItemId", itemId)
+						navController.popBackStack()
+					},
+					onNavigateBack = { navController.popBackStack() },
 				)
 			}
 
