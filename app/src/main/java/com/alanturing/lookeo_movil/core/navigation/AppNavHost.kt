@@ -160,9 +160,20 @@ fun AppNavHost(modifier: Modifier = Modifier) {
 				)
 			}
 
-			composable<Routes.DetailOutfit> {
+			composable<Routes.DetailOutfit> { backStackEntry ->
+				val pickedItemId by backStackEntry.savedStateHandle
+					.getStateFlow<Int?>("pickedItemId", null)
+					.collectAsStateWithLifecycle()
+
 				OutfitDetailScreen(
 					onNavigateToOutfits = { navController.navigate(Routes.Outfits) },
+					onNavigateToWardrobePicker = { category ->
+						navController.navigate(Routes.WardrobePicker(category = category))
+					},
+					pickedItemId = pickedItemId,
+					onPickedItemConsumed = {
+						backStackEntry.savedStateHandle.remove<Int>("pickedItemId")
+					},
 				)
 			}
 

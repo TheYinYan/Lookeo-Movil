@@ -4,6 +4,8 @@ import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.layout.Row
+import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.verticalScroll
@@ -28,6 +30,7 @@ import androidx.compose.runtime.setValue
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
+import androidx.compose.ui.Alignment
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.layout.ContentScale
@@ -47,10 +50,19 @@ import coil.compose.AsyncImage
 @Composable
 fun OutfitDetailScreen(
     onNavigateToOutfits: () -> Unit,
+	onNavigateToWardrobePicker: (String) -> Unit,
+    pickedItemId: Int? = null,
+    onPickedItemConsumed: () -> Unit = {},
     viewModel: OutfitDetailViewModel = hiltViewModel(),
 ) {
     val uiState by viewModel.uiState.collectAsStateWithLifecycle()
     val items by viewModel.items.collectAsStateWithLifecycle()
+	LaunchedEffect(pickedItemId, items) {
+		val id = pickedItemId ?: return@LaunchedEffect
+		val item = items.find { it.id == id } ?: return@LaunchedEffect
+		viewModel.onItemSelected(item)
+		onPickedItemConsumed()
+	}
 	var showDeleteDialog by remember { mutableStateOf(false) }
 
     LaunchedEffect(uiState.isSuccess) {
@@ -162,46 +174,60 @@ fun OutfitDetailScreen(
                         color = LookeoGray,
                     )
 
-                    if (items.isEmpty()) {
-                        Text(
-                            text = "Aún no tienes prendas en el ropero",
-                            color = LookeoGray,
-                        )
-                    } else {
-                        val categories = listOf("Parte superior", "Parte inferior", "Calzado", "Complementos")
+                    val categories = listOf("Parte superior", "Parte inferior", "Calzado", "Complementos")
 
-                        categories.forEach { category ->
-                            val categoryItems = items.filter { it.category == category }
+					categories.forEach { category ->
+						val selectedItem = items.find {
+							it.id in uiState.selectedItemIds && it.category == category
+						}
 
-                            if (categoryItems.isNotEmpty()) {
-                                Text(
-                                    text = category,
-                                    color = LookeoGold,
-                                )
+						Text(
+							text = category,
+							color = LookeoGold,
+						)
 
-                                categoryItems.forEach { item ->
-                                    val selected = item.id in uiState.selectedItemIds
-
-                                    Card(
-                                        onClick = { viewModel.onItemToggled(item) },
-                                        shape = RoundedCornerShape(12.dp),
-                                        colors = CardDefaults.cardColors(
-                                            containerColor = if (selected) LookeoGold else LookeoDarkSurface,
-                                        ),
-                                        modifier = Modifier
-                                            .fillMaxWidth()
-                                            .padding(bottom = 8.dp),
-                                    ) {
-                                        Text(
-                                            text = item.tipo,
-                                            color = if (selected) LookeoBlack else LookeoWhite,
-                                            modifier = Modifier.padding(12.dp),
-                                        )
-                                    }
-                                }
-                            }
-                        }
-                    }
+						Card(
+							onClick = { onNavigateToWardrobePicker(category) },
+							shape = RoundedCornerShape(12.dp),
+							colors = CardDefaults.cardColors(containerColor = LookeoDarkSurface),
+							modifier = Modifier
+								.fillMaxWidth()
+								.padding(bottom = 8.dp),
+						) {
+							if (selectedItem == null) {
+								Text(
+									text = if (category == "Complementos") {
+										"Elegir complemento (opcional)"
+									} else {
+										"Elegir ${category.lowercase()}"
+									},
+									color = LookeoWhite,
+									modifier = Modifier.padding(12.dp),
+								)
+							} else {
+								Row(
+									modifier = Modifier.padding(12.dp),
+									verticalAlignment = Alignment.CenterVertically,
+								) {
+									if (!selectedItem.imageUrl.isNullOrEmpty()) {
+										AsyncImage(
+											model = selectedItem.imageUrl,
+											contentDescription = selectedItem.tipo,
+											contentScale = ContentScale.Crop,
+											modifier = Modifier
+												.size(56.dp)
+												.clip(RoundedCornerShape(8.dp)),
+										)
+										Spacer(modifier = Modifier.size(12.dp))
+									}
+									Text(
+										text = selectedItem.tipo,
+										color = LookeoWhite,
+									)
+								}
+							}
+						}
+					}
 
 					Button(
                         onClick = { viewModel.onFavoriteChanged() },
