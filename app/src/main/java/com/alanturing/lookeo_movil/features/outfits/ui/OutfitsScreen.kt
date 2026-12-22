@@ -58,6 +58,7 @@ fun OutfitsScreen(
     onNavigateToProfile: () -> Unit,
     onNavigateToWardrobe: () -> Unit,
     onNavigateToFavorites: () -> Unit,
+	onNavigateToNewOutfit: () -> Unit,
 	viewModel: OutfitsViewModel = hiltViewModel(),
 ) {
 	val outfits by viewModel.outfits.collectAsStateWithLifecycle()
@@ -147,7 +148,7 @@ fun OutfitsScreen(
 			Spacer(modifier = Modifier.height(16.dp))
 
 			Button(
-				onClick = { },
+				onClick = onNavigateToNewOutfit,
 				colors = ButtonDefaults.buttonColors(
 					containerColor = LookeoGold,
 					contentColor = LookeoBlack,

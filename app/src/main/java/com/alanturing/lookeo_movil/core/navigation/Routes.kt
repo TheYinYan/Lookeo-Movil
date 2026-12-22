@@ -27,6 +27,9 @@ sealed class Routes(){
     @Serializable
     object NewItem
 
+	@Serializable
+	object NewOutfit
+
     @Serializable
     object Favorites
 
