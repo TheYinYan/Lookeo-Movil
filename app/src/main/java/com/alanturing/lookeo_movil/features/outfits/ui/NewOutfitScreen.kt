@@ -223,7 +223,7 @@ fun NewOutfitScreen(
 			uiState.errorMessage?.let { error ->
 				Text(
 					text = error,
-					color = MaterialTheme.colorScheme.error,
+					color = Color.Red,
 					style = MaterialTheme.typography.bodySmall,
 					modifier = Modifier.padding(top = 8.dp),
 				)

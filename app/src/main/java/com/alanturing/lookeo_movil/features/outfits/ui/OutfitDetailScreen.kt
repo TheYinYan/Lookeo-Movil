@@ -216,8 +216,9 @@ fun OutfitDetailScreen(
 
                     uiState.errorMessage?.let { error ->
                         Text(
-                            text = error,
-                            color = MaterialTheme.colorScheme.error,
+							text = error,
+                            color = Color.Red,
+					        style = MaterialTheme.typography.bodyMedium,
                         )
                     }
 
