@@ -229,14 +229,14 @@ fun OutfitCard(
 							.padding(4.dp)
 							.size(32.dp)
 							.background(
-								color = Color.Transparent,
+								color = if (outfit.favorite) LookeoGold else Color.Black.copy(alpha = 0.7f),
 								shape = CircleShape
 							)
 					) {
 						Icon(
 							imageVector = if (outfit.favorite) favoriteBold else favorite,
 							contentDescription = "Favorito",
-							tint = if (outfit.favorite) LookeoGold else LookeoWhite,
+							tint = if (outfit.favorite) LookeoBlack else LookeoWhite,
 							modifier = Modifier.size(20.dp)
 						)
 					}

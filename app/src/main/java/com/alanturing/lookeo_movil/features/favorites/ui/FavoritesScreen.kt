@@ -154,6 +154,47 @@ fun FavoritesScreen(
 					Spacer(modifier = Modifier.height(12.dp))
 				}
 			}
+
+			Spacer(modifier = Modifier.height(20.dp))
+
+			Row(
+				modifier = Modifier.fillMaxWidth(),
+				horizontalArrangement = Arrangement.SpaceBetween,
+				verticalAlignment = Alignment.CenterVertically,
+			) {
+				Text(
+					text = "Outfits favoritos",
+					color = LookeoWhite,
+					style = MaterialTheme.typography.titleMedium,
+				)
+				Text(
+					text = "${favoriteOutfits.size} outfits",
+					color = LookeoGold,
+					style = MaterialTheme.typography.labelSmall,
+				)
+			}
+
+			Spacer(modifier = Modifier.height(12.dp))
+
+			if (favoriteOutfits.isEmpty()) {
+				Text(
+					text = if (searchQuery.isBlank()) {
+						"Aún no tienes outfits favoritos"
+					} else {
+						"No hay outfits favoritos con esta búsqueda"
+					},
+					color = LookeoGray,
+					style = MaterialTheme.typography.bodyMedium,
+				)
+			} else {
+				favoriteOutfits.forEach { outfit ->
+					Text(
+						text = outfit.name,
+						color = LookeoWhite,
+						style = MaterialTheme.typography.bodyMedium,
+					)
+				}
+			}
         }
     }
 }

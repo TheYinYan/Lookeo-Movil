@@ -317,14 +317,14 @@ fun PrendaCard(
 							.padding(4.dp)
 							.size(32.dp)
 							.background(
-								color = Color.Transparent,
+								color = if (item.favorite) LookeoGold else Color.Black.copy(alpha = 0.7f),
 								shape = CircleShape
 							)
 					) {
 						Icon(
 							imageVector = if (item.favorite) favoriteBold else favorite,
 							contentDescription = "Favorito",
-							tint = if (item.favorite) LookeoGold else LookeoWhite,
+							tint = if (item.favorite) LookeoBlack else LookeoWhite,
 							modifier = Modifier.size(20.dp)
 						)
 					}
