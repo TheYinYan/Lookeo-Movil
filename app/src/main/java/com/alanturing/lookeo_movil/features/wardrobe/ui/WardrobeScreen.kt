@@ -315,7 +315,7 @@ fun PrendaCard(
 						modifier = Modifier
 							.align(Alignment.TopEnd)
 							.padding(4.dp)
-							.size(24.dp)
+							.size(20.dp)
 							.background(
 								color = if (item.favorite) LookeoGold else Color.Black.copy(alpha = 0.7f),
 								shape = CircleShape
