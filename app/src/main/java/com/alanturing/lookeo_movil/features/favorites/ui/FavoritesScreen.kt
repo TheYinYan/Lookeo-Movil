@@ -11,8 +11,11 @@ import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Scaffold
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.getValue
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.unit.dp
+import androidx.hilt.lifecycle.viewmodel.compose.hiltViewModel
+import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import com.alanturing.lookeo_movil.core.ui.components.LookeoBottomBar
 import com.alanturing.lookeo_movil.core.ui.components.LookeoTopBar
 import com.alanturing.lookeo_movil.core.ui.theme.LookeoGold
@@ -25,8 +28,12 @@ fun FavoritesScreen(
     onNavigateToProfile: () -> Unit,
     onNavigateToWardrobe: () -> Unit,
     onNavigateToOutfits: () -> Unit,
-    onNavigateToHome: () -> Unit
+    onNavigateToHome: () -> Unit,
+	viewModel: FavoritesViewModel = hiltViewModel(),
 ) {
+	val favoriteItems by viewModel.favoriteItems.collectAsStateWithLifecycle()
+	val favoriteOutfits by viewModel.favoriteOutfits.collectAsStateWithLifecycle()
+
     Scaffold(
         topBar = {
             LookeoTopBar()
@@ -60,7 +67,14 @@ fun FavoritesScreen(
                 ),
                 modifier = Modifier.fillMaxWidth()
             ) {
-                Text("Ir a mis outfits")
+                Text(
+					text = "${favoriteItems.size} prendas favoritas",
+					color = LookeoWhite,
+				)
+				Text(
+					text = "${favoriteOutfits.size} outfits favoritos",
+					color = LookeoWhite,
+				)
             }
         }
     }
