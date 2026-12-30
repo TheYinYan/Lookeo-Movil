@@ -4,12 +4,16 @@ import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.Spacer
+import androidx.compose.foundation.layout.height
+import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.layout.padding
-import androidx.compose.material3.Button
-import androidx.compose.material3.ButtonDefaults
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Scaffold
 import androidx.compose.material3.Text
+import androidx.compose.material3.OutlinedTextField
+import androidx.compose.material3.OutlinedTextFieldDefaults
+import androidx.compose.ui.graphics.Color
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.ui.Modifier
@@ -22,6 +26,7 @@ import com.alanturing.lookeo_movil.core.ui.theme.LookeoGold
 import com.alanturing.lookeo_movil.core.ui.theme.LookeoBlack
 import com.alanturing.lookeo_movil.core.ui.theme.LookeoGray
 import com.alanturing.lookeo_movil.core.ui.theme.LookeoWhite
+import com.alanturing.lookeo_movil.core.ui.theme.LookeoDarkSurface
 
 @Composable
 fun FavoritesScreen(
@@ -33,6 +38,7 @@ fun FavoritesScreen(
 ) {
 	val favoriteItems by viewModel.favoriteItems.collectAsStateWithLifecycle()
 	val favoriteOutfits by viewModel.favoriteOutfits.collectAsStateWithLifecycle()
+	val searchQuery by viewModel.searchQuery.collectAsStateWithLifecycle()
 
     Scaffold(
         topBar = {
@@ -55,27 +61,49 @@ fun FavoritesScreen(
                 .padding(innerPadding)
                 .padding(16.dp)
         ) {
-            Text("TU SELECCIÓN PERSONAL", color = LookeoGold, style = MaterialTheme.typography.labelMedium, modifier = Modifier.padding(bottom = 12.dp))
-            Text("Favoritos", color = LookeoWhite, style = MaterialTheme.typography.displaySmall, modifier = Modifier.padding(bottom = 12.dp))
-            Text("Tus prendas y looks preferidos, a mano.", color = LookeoGray, style = MaterialTheme.typography.labelMedium, modifier = Modifier.padding(bottom = 12.dp))
+            Text(
+				"TU SELECCIÓN PERSONAL", 
+				color = LookeoGold, 
+				style = MaterialTheme.typography.labelMedium, 
+				modifier = Modifier.padding(bottom = 12.dp))
+            Text(
+				"Favoritos", 
+				color = LookeoWhite, 
+				style = MaterialTheme.typography.displaySmall, 
+				modifier = Modifier.padding(bottom = 12.dp))
+            Text(
+				"Tus prendas y looks preferidos, a mano.", 
+				color = LookeoGray, 
+				style = MaterialTheme.typography.labelMedium, 
+				modifier = Modifier.padding(bottom = 12.dp))
+			
+			OutlinedTextField(
+				value = searchQuery,
+				onValueChange = { viewModel.onSearchQueryChanged(it) },
+				placeholder = { Text("Buscar en tus favoritos...", color = LookeoGray) },
+				modifier = Modifier.fillMaxWidth(),
+				singleLine = true,
+				colors = OutlinedTextFieldDefaults.colors(
+					focusedContainerColor = LookeoDarkSurface,
+					unfocusedContainerColor = LookeoDarkSurface,
+					focusedBorderColor = Color.Transparent,
+					unfocusedBorderColor = Color.Transparent,
+					focusedTextColor = LookeoWhite,
+					unfocusedTextColor = LookeoWhite,
+				),
+				shape = RoundedCornerShape(12.dp),
+			)
 
-            Button(
-                onClick = onNavigateToOutfits,
-                colors = ButtonDefaults.buttonColors(
-                    containerColor = LookeoGold,
-                    contentColor = LookeoBlack
-                ),
-                modifier = Modifier.fillMaxWidth()
-            ) {
-                Text(
-					text = "${favoriteItems.size} prendas favoritas",
-					color = LookeoWhite,
-				)
-				Text(
-					text = "${favoriteOutfits.size} outfits favoritos",
-					color = LookeoWhite,
-				)
-            }
+			Spacer(modifier = Modifier.height(16.dp))
+
+			Text(
+				text = "${favoriteItems.size} prendas favoritas",
+				color = LookeoWhite,
+			)
+			Text(
+				text = "${favoriteOutfits.size} outfits favoritos",
+				color = LookeoWhite,
+			)
         }
     }
 }

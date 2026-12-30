@@ -7,9 +7,11 @@ import com.alanturing.lookeo_movil.features.items.data.repository.ItemRepository
 import com.alanturing.lookeo_movil.features.outfits.data.model.Outfit
 import com.alanturing.lookeo_movil.features.outfits.data.repository.OutfitRepository
 import dagger.hilt.android.lifecycle.HiltViewModel
+import kotlinx.coroutines.flow.MutableStateFlow
+import kotlinx.coroutines.flow.asStateFlow
+import kotlinx.coroutines.flow.combine
 import kotlinx.coroutines.flow.SharingStarted
 import kotlinx.coroutines.flow.StateFlow
-import kotlinx.coroutines.flow.map
 import kotlinx.coroutines.flow.stateIn
 import javax.inject.Inject
 
@@ -19,21 +21,44 @@ class FavoritesViewModel @Inject constructor(
 	outfitRepository: OutfitRepository,
 ) : ViewModel() {
 
+	private val _searchQuery = MutableStateFlow("")
+	val searchQuery: StateFlow<String> = _searchQuery.asStateFlow()
+
+	fun onSearchQueryChanged(query: String) {
+		_searchQuery.value = query
+	}
+
 	val favoriteItems: StateFlow<List<Item>> =
-		itemRepository.observeItems()
-			.map { items -> items.filter { it.favorite && it.id > 0 } }
-			.stateIn(
-				scope = viewModelScope,
-				started = SharingStarted.WhileSubscribed(5000),
-				initialValue = emptyList(),
-			)
+		combine(itemRepository.observeItems(), _searchQuery) { items, query -> 
+			items.filter { item ->
+				item.favorite &&
+					item.id > 0 &&
+					(
+						query.isBlank() ||
+							item.tipo.contains(query, ignoreCase = true) ||
+							item.color.contains(query, ignoreCase = true) ||
+							item.category.contains(query, ignoreCase = true)
+					)
+			}
+		}.stateIn(
+			scope = viewModelScope,
+			started = SharingStarted.WhileSubscribed(5000),
+			initialValue = emptyList(),
+		)
 
 	val favoriteOutfits: StateFlow<List<Outfit>> =
-		outfitRepository.observeOutfits()
-			.map { outfits -> outfits.filter { it.favorite } }
-			.stateIn(
-				scope = viewModelScope,
-				started = SharingStarted.WhileSubscribed(5000),
-				initialValue = emptyList(),
-			)
+		combine(outfitRepository.observeOutfits(), _searchQuery) { outfits, query ->
+			outfits.filter { outfit ->
+				outfit.favorite &&
+					(
+						query.isBlank() ||
+							outfit.name.contains(query, ignoreCase = true) ||
+							outfit.style.contains(query, ignoreCase = true)
+					)
+			}
+		}.stateIn(
+			scope = viewModelScope,
+			started = SharingStarted.WhileSubscribed(5000),
+			initialValue = emptyList(),
+		)
 }
