@@ -53,6 +53,8 @@ fun FavoritesScreen(
     onNavigateToWardrobe: () -> Unit,
     onNavigateToOutfits: () -> Unit,
     onNavigateToHome: () -> Unit,
+	onNavigateToItemDetail: (Int) -> Unit,
+	onNavigateToOutfitDetail: (Int) -> Unit,
 	viewModel: FavoritesViewModel = hiltViewModel(),
 ) {
 	val items by viewModel.items.collectAsStateWithLifecycle()
@@ -156,8 +158,8 @@ fun FavoritesScreen(
 							Column(modifier = Modifier.weight(1f)) {
 								PrendaCard(
 									item = item,
-									onClick = {},
-									onFavoriteClick = {},
+									onClick = { onNavigateToItemDetail(item.id) },
+									onFavoriteClick = { viewModel.onFavoriteItemChanged(item) },
 								)
 							}
 						}
@@ -217,8 +219,8 @@ fun FavoritesScreen(
 								FavoriteOutfitCard(
 									outfit = outfit,
 									garmentSummary = garmentSummary,
-									onClick = {},
-									onFavoriteClick = {},
+									onClick = { onNavigateToOutfitDetail(outfit.id) },
+									onFavoriteClick = { viewModel.onFavoriteOutfitChanged(outfit) },
 								)
 							}
 						}
@@ -277,7 +279,7 @@ fun FavoriteOutfitCard(
 							imageVector = if (outfit.favorite) favoriteBold else favorite,
 							contentDescription = "Favorito",
 							tint = if (outfit.favorite) LookeoBlack else LookeoWhite,
-							modifier = Modifier.size(14.dp)
+							modifier = Modifier.size(20.dp)
 						)
 					}
 				}

@@ -104,7 +104,7 @@ fun AppNavHost(modifier: Modifier = Modifier) {
 
 			composable<Routes.DetailItem> {
 				ItemDetailScreen(
-					onNavigateToWardrobe = { navController.navigate(Routes.Wardrobe) },
+					onNavigateToWardrobe = { navController.popBackStack() },
 				)
 			}
 
@@ -166,7 +166,7 @@ fun AppNavHost(modifier: Modifier = Modifier) {
 					.collectAsStateWithLifecycle()
 
 				OutfitDetailScreen(
-					onNavigateToOutfits = { navController.navigate(Routes.Outfits) },
+					onNavigateToOutfits = { navController.popBackStack() },
 					onNavigateToWardrobePicker = { category ->
 						navController.navigate(Routes.WardrobePicker(category = category))
 					},
@@ -182,7 +182,13 @@ fun AppNavHost(modifier: Modifier = Modifier) {
                     onNavigateToHome = { navController.navigate(Routes.Home) },
                     onNavigateToProfile = { navController.navigate(Routes.Profile) },
                     onNavigateToWardrobe = { navController.navigate(Routes.Wardrobe) },
-                    onNavigateToOutfits = { navController.navigate(Routes.Outfits) }
+                    onNavigateToOutfits = { navController.navigate(Routes.Outfits) },
+					onNavigateToItemDetail = { itemId ->
+						navController.navigate(Routes.DetailItem(itemId = itemId.toString()))
+					},
+					onNavigateToOutfitDetail = { outfitId ->
+						navController.navigate(Routes.DetailOutfit(outfitId = outfitId.toString()))
+					},
                 )
             }
 

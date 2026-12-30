@@ -325,7 +325,7 @@ fun PrendaCard(
 							imageVector = if (item.favorite) favoriteBold else favorite,
 							contentDescription = "Favorito",
 							tint = if (item.favorite) LookeoBlack else LookeoWhite,
-							modifier = Modifier.size(14.dp)
+							modifier = Modifier.size(20.dp)
 						)
 					}
 				}

@@ -13,12 +13,13 @@ import kotlinx.coroutines.flow.combine
 import kotlinx.coroutines.flow.SharingStarted
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.stateIn
+import kotlinx.coroutines.launch
 import javax.inject.Inject
 
 @HiltViewModel
 class FavoritesViewModel @Inject constructor(
 	private val itemRepository: ItemRepository,
-	outfitRepository: OutfitRepository,
+	private val outfitRepository: OutfitRepository,
 ) : ViewModel() {
 
 	private val _searchQuery = MutableStateFlow("")
@@ -69,4 +70,18 @@ class FavoritesViewModel @Inject constructor(
 			started = SharingStarted.WhileSubscribed(5000),
 			initialValue = emptyList(),
 		)
+
+	fun onFavoriteItemChanged(item: Item) {
+		viewModelScope.launch {
+			val updatedItem = item.copy(favorite = !item.favorite)
+			itemRepository.updateItem(updatedItem)
+		}
+	}
+
+	fun onFavoriteOutfitChanged(outfit: Outfit) {
+		viewModelScope.launch {
+			val updatedOutfit = outfit.copy(favorite = !outfit.favorite)
+			outfitRepository.updateOutfit(updatedOutfit)
+		}
+	}
 }

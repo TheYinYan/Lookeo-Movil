@@ -237,7 +237,7 @@ fun OutfitCard(
 							imageVector = if (outfit.favorite) favoriteBold else favorite,
 							contentDescription = "Favorito",
 							tint = if (outfit.favorite) LookeoBlack else LookeoWhite,
-							modifier = Modifier.size(14.dp)
+							modifier = Modifier.size(20.dp)
 						)
 					}
 				}
