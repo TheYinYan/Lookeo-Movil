@@ -236,7 +236,7 @@ fun OutfitCard(
 						Icon(
 							imageVector = if (outfit.favorite) favoriteBold else favorite,
 							contentDescription = "Favorito",
-							tint = if (outfit.favorite) Color.LookeoGold else LookeoWhite,
+							tint = if (outfit.favorite) LookeoGold else LookeoWhite,
 							modifier = Modifier.size(20.dp)
 						)
 					}

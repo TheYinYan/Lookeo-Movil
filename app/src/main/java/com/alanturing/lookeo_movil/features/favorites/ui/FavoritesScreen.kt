@@ -4,15 +4,20 @@ import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
-import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.height
-import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.layout.Spacer
+import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.foundation.layout.Row
+import androidx.compose.foundation.rememberScrollState
+import androidx.compose.foundation.shape.RoundedCornerShape
+import androidx.compose.foundation.verticalScroll
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Scaffold
 import androidx.compose.material3.Text
 import androidx.compose.material3.OutlinedTextField
 import androidx.compose.material3.OutlinedTextFieldDefaults
+import androidx.compose.ui.Alignment
 import androidx.compose.ui.graphics.Color
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
@@ -27,6 +32,7 @@ import com.alanturing.lookeo_movil.core.ui.theme.LookeoBlack
 import com.alanturing.lookeo_movil.core.ui.theme.LookeoGray
 import com.alanturing.lookeo_movil.core.ui.theme.LookeoWhite
 import com.alanturing.lookeo_movil.core.ui.theme.LookeoDarkSurface
+import com.alanturing.lookeo_movil.features.wardrobe.ui.PrendaCard
 
 @Composable
 fun FavoritesScreen(
@@ -60,6 +66,7 @@ fun FavoritesScreen(
                 .background(LookeoBlack)
                 .padding(innerPadding)
                 .padding(16.dp)
+				.verticalScroll(rememberScrollState())
         ) {
             Text(
 				"TU SELECCIÓN PERSONAL", 
@@ -96,14 +103,57 @@ fun FavoritesScreen(
 
 			Spacer(modifier = Modifier.height(16.dp))
 
-			Text(
-				text = "${favoriteItems.size} prendas favoritas",
-				color = LookeoWhite,
-			)
-			Text(
-				text = "${favoriteOutfits.size} outfits favoritos",
-				color = LookeoWhite,
-			)
+			Row(
+				modifier = Modifier.fillMaxWidth(),
+				horizontalArrangement = Arrangement.SpaceBetween,
+				verticalAlignment = Alignment.CenterVertically,
+			) {
+				Text(
+					text = "Prendas favoritas",
+					color = LookeoWhite,
+					style = MaterialTheme.typography.titleMedium,
+				)
+				Text(
+					text = "${favoriteItems.size} prendas",
+					color = LookeoGold,
+					style = MaterialTheme.typography.labelSmall,
+				)
+			}
+
+			Spacer(modifier = Modifier.height(12.dp))
+
+			if (favoriteItems.isEmpty()) {
+				Text(
+					text = if (searchQuery.isBlank()) {
+						"Aún no tienes prendas favoritas"
+					} else {
+						"No hay prendas favoritas con esta búsqueda"
+					},
+					color = LookeoGray,
+					style = MaterialTheme.typography.bodyMedium,
+				)
+			} else {
+				favoriteItems.chunked(2).forEach { rowItems ->
+					Row(
+						modifier = Modifier.fillMaxWidth(),
+						horizontalArrangement = Arrangement.spacedBy(12.dp),
+					) {
+						rowItems.forEach { item ->
+							Column(modifier = Modifier.weight(1f)) {
+								PrendaCard(
+									item = item,
+									onClick = {},
+									onFavoriteClick = {},
+								)
+							}
+						}
+						if (rowItems.size == 1) {
+							Spacer(modifier = Modifier.weight(1f))
+						}
+					}
+					Spacer(modifier = Modifier.height(12.dp))
+				}
+			}
         }
     }
 }
