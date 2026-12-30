@@ -2,6 +2,7 @@ package com.alanturing.lookeo_movil.features.favorites.ui
 
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
+import com.alanturing.lookeo_movil.core.data.network.NetworkMonitor
 import com.alanturing.lookeo_movil.features.items.data.model.Item
 import com.alanturing.lookeo_movil.features.items.data.repository.ItemRepository
 import com.alanturing.lookeo_movil.features.outfits.data.model.Outfit
@@ -20,6 +21,7 @@ import javax.inject.Inject
 class FavoritesViewModel @Inject constructor(
 	private val itemRepository: ItemRepository,
 	private val outfitRepository: OutfitRepository,
+	networkMonitor: NetworkMonitor,
 ) : ViewModel() {
 
 	private val _searchQuery = MutableStateFlow("")
@@ -27,6 +29,28 @@ class FavoritesViewModel @Inject constructor(
 
 	fun onSearchQueryChanged(query: String) {
 		_searchQuery.value = query
+	}
+
+	init {
+		refreshFavorites()
+
+		viewModelScope.launch {
+			networkMonitor.isOnLine.collect { online ->
+				if (online) {
+					itemRepository.syncPending()
+					outfitRepository.syncPending()
+				}
+			}
+		}
+	}
+
+	fun refreshFavorites() {
+		viewModelScope.launch {
+			itemRepository.syncPending()
+			outfitRepository.syncPending()
+			itemRepository.refresh()
+			outfitRepository.refresh()
+		}
 	}
 
 	val items : StateFlow<List<Item>> =
