@@ -227,7 +227,7 @@ fun OutfitCard(
 						modifier = Modifier
 							.align(Alignment.TopEnd)
 							.padding(4.dp)
-							.size(32.dp)
+							.size(24.dp)
 							.background(
 								color = if (outfit.favorite) LookeoGold else Color.Black.copy(alpha = 0.7f),
 								shape = CircleShape
@@ -237,7 +237,7 @@ fun OutfitCard(
 							imageVector = if (outfit.favorite) favoriteBold else favorite,
 							contentDescription = "Favorito",
 							tint = if (outfit.favorite) LookeoBlack else LookeoWhite,
-							modifier = Modifier.size(20.dp)
+							modifier = Modifier.size(14.dp)
 						)
 					}
 				}

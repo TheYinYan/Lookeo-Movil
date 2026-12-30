@@ -315,7 +315,7 @@ fun PrendaCard(
 						modifier = Modifier
 							.align(Alignment.TopEnd)
 							.padding(4.dp)
-							.size(32.dp)
+							.size(24.dp)
 							.background(
 								color = if (item.favorite) LookeoGold else Color.Black.copy(alpha = 0.7f),
 								shape = CircleShape
@@ -325,7 +325,7 @@ fun PrendaCard(
 							imageVector = if (item.favorite) favoriteBold else favorite,
 							contentDescription = "Favorito",
 							tint = if (item.favorite) LookeoBlack else LookeoWhite,
-							modifier = Modifier.size(20.dp)
+							modifier = Modifier.size(14.dp)
 						)
 					}
 				}

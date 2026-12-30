@@ -17,7 +17,7 @@ import javax.inject.Inject
 
 @HiltViewModel
 class FavoritesViewModel @Inject constructor(
-	itemRepository: ItemRepository,
+	private val itemRepository: ItemRepository,
 	outfitRepository: OutfitRepository,
 ) : ViewModel() {
 
@@ -27,6 +27,14 @@ class FavoritesViewModel @Inject constructor(
 	fun onSearchQueryChanged(query: String) {
 		_searchQuery.value = query
 	}
+
+	val items : StateFlow<List<Item>> =
+	itemRepository.observeItems()
+		.stateIn(
+			scope = viewModelScope,
+			started = SharingStarted.WhileSubscribed(5000),
+			initialValue = emptyList(),
+		)
 
 	val favoriteItems: StateFlow<List<Item>> =
 		combine(itemRepository.observeItems(), _searchQuery) { items, query -> 
