@@ -51,7 +51,6 @@ import com.alanturing.lookeo_movil.features.outfits.data.model.Outfit
 fun FavoritesScreen(
     onNavigateToProfile: () -> Unit,
     onNavigateToWardrobe: () -> Unit,
-    onNavigateToOutfits: () -> Unit,
     onNavigateToHome: () -> Unit,
 	onNavigateToItemDetail: (Int) -> Unit,
 	onNavigateToOutfitDetail: (Int) -> Unit,

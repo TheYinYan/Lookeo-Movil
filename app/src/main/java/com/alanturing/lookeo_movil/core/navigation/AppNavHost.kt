@@ -182,7 +182,6 @@ fun AppNavHost(modifier: Modifier = Modifier) {
                     onNavigateToHome = { navController.navigate(Routes.Home) },
                     onNavigateToProfile = { navController.navigate(Routes.Profile) },
                     onNavigateToWardrobe = { navController.navigate(Routes.Wardrobe) },
-                    onNavigateToOutfits = { navController.navigate(Routes.Outfits) },
 					onNavigateToItemDetail = { itemId ->
 						navController.navigate(Routes.DetailItem(itemId = itemId.toString()))
 					},
