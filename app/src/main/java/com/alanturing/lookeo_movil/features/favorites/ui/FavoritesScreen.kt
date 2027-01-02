@@ -12,7 +12,6 @@ import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.rememberScrollState
-import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material3.Card
@@ -268,16 +267,11 @@ fun FavoriteOutfitCard(
 						modifier = Modifier
 							.align(Alignment.TopEnd)
 							.padding(4.dp)
-							.size(20.dp)
-							.background(
-								color = if (outfit.favorite) LookeoGold else Color.Black.copy(alpha = 0.7f),
-								shape = CircleShape
-							)
 					) {
 						Icon(
 							imageVector = if (outfit.favorite) favoriteBold else favorite,
 							contentDescription = "Favorito",
-							tint = if (outfit.favorite) LookeoBlack else LookeoWhite,
+							tint = if (outfit.favorite) Color.Red else LookeoWhite,
 							modifier = Modifier.size(20.dp)
 						)
 					}

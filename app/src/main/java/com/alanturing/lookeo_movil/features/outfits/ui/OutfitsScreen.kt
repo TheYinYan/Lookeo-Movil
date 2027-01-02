@@ -11,7 +11,6 @@ import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.lazy.grid.GridCells
 import androidx.compose.foundation.lazy.grid.LazyVerticalGrid
 import androidx.compose.foundation.lazy.grid.items
-import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.layout.Row
 import androidx.compose.material3.FilterChip
@@ -227,16 +226,11 @@ fun OutfitCard(
 						modifier = Modifier
 							.align(Alignment.TopEnd)
 							.padding(4.dp)
-							.size(20.dp)
-							.background(
-								color = if (outfit.favorite) LookeoGold else Color.Black.copy(alpha = 0.7f),
-								shape = CircleShape
-							)
 					) {
 						Icon(
 							imageVector = if (outfit.favorite) favoriteBold else favorite,
 							contentDescription = "Favorito",
-							tint = if (outfit.favorite) LookeoBlack else LookeoWhite,
+							tint = if (outfit.favorite) Color.Red else LookeoWhite,
 							modifier = Modifier.size(20.dp)
 						)
 					}

@@ -13,7 +13,6 @@ import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.lazy.grid.GridCells
 import androidx.compose.foundation.lazy.grid.LazyVerticalGrid
 import androidx.compose.foundation.lazy.grid.items
-import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material3.Button
 import androidx.compose.material3.ButtonDefaults
@@ -315,16 +314,11 @@ fun PrendaCard(
 						modifier = Modifier
 							.align(Alignment.TopEnd)
 							.padding(4.dp)
-							.size(20.dp)
-							.background(
-								color = if (item.favorite) LookeoGold else Color.Black.copy(alpha = 0.7f),
-								shape = CircleShape
-							)
 					) {
 						Icon(
 							imageVector = if (item.favorite) favoriteBold else favorite,
 							contentDescription = "Favorito",
-							tint = if (item.favorite) LookeoBlack else LookeoWhite,
+							tint = if (item.favorite) Color.Red else LookeoWhite,
 							modifier = Modifier.size(20.dp)
 						)
 					}
